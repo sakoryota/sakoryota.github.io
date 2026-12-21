@@ -528,8 +528,8 @@ button { font-family: inherit; cursor: pointer; }
    ========================================================================== */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: 52px;
   align-items: start;
 }
 
@@ -537,16 +537,9 @@ button { font-family: inherit; cursor: pointer; }
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: linear-gradient(160deg, #1E1C19 0%, #141311 100%);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  aspect-ratio: 3 / 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-[data-theme="light"] .portrait-frame {
-  background: linear-gradient(160deg, #ECE7DF 0%, #E2DBD0 100%);
+  aspect-ratio: 4 / 3;
 }
 
 .portrait-img {
@@ -555,7 +548,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center;
   display: block;
 }
 
