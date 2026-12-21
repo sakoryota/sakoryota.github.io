@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060912"/>
+      <stop offset="55%" stop-color="#0C1730"/>
+      <stop offset="100%" stop-color="#111C38"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#F5B82E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="30%" r="28%">
+      <stop offset="0%" stop-color="#F5B82E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F5B82E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <!-- Architectural Grid Lines -->
+  <g stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+  <!-- Orbital Wireframe Graphic -->
+  <g transform="translate(940, 315)" fill="none">
+    <circle r="190" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5"/>
+    <circle r="145" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="5 7"/>
+    <ellipse rx="220" ry="74" transform="rotate(-22)" stroke="#F5B82E" stroke-opacity="0.5" stroke-width="2"/>
+    <ellipse rx="190" ry="60" transform="rotate(28)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="-130" cy="-35" r="7" fill="#38BDF8"/>
+    <circle cx="135" cy="40" r="8" fill="#F5B82E"/>
+    <path d="M -130 -35 Q 0 -185 135 40" stroke="#F5B82E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Eyebrow Pill -->
+  <rect x="76" y="96" width="465" height="40" rx="20" fill="#0C1324" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <circle cx="102" cy="116" r="5" fill="#10B981"/>
+  <text x="120" y="122" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="1.2">SOFTWARE ARCHITECT  ×  UCLA ANDERSON MBA '28</text>
+  <!-- Main Title -->
+  <text x="76" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="86" font-weight="700" letter-spacing="-2">Ryota </text>
+  <text x="342" y="236" fill="url(#titleGrad)" font-family="system-ui, -apple-system, sans-serif" font-size="86" font-weight="700" letter-spacing="-2">Sako</text>
+  <!-- Subtitle -->
+  <text x="76" y="302" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Using deep tech to change how people move.</text>
+  <text x="76" y="344" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">Ex-Software Architect (SoftBank / BOLDLY) · M.Eng. Aerospace (UTokyo)</text>
+  <text x="76" y="378" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">Full-Ride MBA Scholar · Seeking Summer 2027 PM / EPM / TPM</text>
+  <!-- Metric Pills -->
+  <g transform="translate(76, 446)">
+    <rect width="195" height="84" rx="12" fill="#0C1324" stroke="#1E293B"/>
+    <text x="20" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="26" font-weight="700">1st L4 Bus</text>
+    <text x="20" y="64" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Japan Route Launch</text>
+
+    <rect x="212" width="195" height="84" rx="12" fill="#0C1324" stroke="#1E293B"/>
+    <text x="232" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="26" font-weight="700">4 → 23 Sites</text>
+    <text x="232" y="64" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">267% Rev Growth</text>
+
+    <rect x="424" width="195" height="84" rx="12" fill="#0C1324" stroke="#1E293B"/>
+    <text x="444" y="38" fill="#F5B82E" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Full-Ride</text>
+    <text x="444" y="64" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">5 MBA Scholarships</text>
+  </g>
+  <text x="76" y="582" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="16">sakoryota.github.io  ·  Los Angeles, CA</text>
+</svg>

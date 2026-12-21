@@ -1,102 +1,578 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>Ryota Sako</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      max-width: 700px;
-      margin: 3em auto;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryota Sako — Software Architect &amp; UCLA Anderson MBA '28</title>
+  <meta name="description" content="I’m Ryota Sako — a software architect turned UCLA Anderson MBA candidate, building autonomous mobility that changes how people move." />
+  <meta name="theme-color" content="#111110" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sakoryota.github.io/" />
+  <meta property="og:title" content="Ryota Sako — Software Architect &amp; UCLA Anderson MBA '28" />
+  <meta property="og:description" content="Former Software Architect behind Japan’s first Level 4 autonomous bus route (SoftBank / BOLDLY). M.Eng. Aerospace (UTokyo), Full-Ride MBA Scholar at UCLA Anderson." />
+  <meta property="og:image" content="https://sakoryota.github.io/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css?v=8" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ryota_portfolio_theme_v6');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ryota Sako",
+      "url": "https://sakoryota.github.io/",
+      "jobTitle": "MBA Candidate & Former Software Architect",
+      "affiliation": [
+        { "@type": "Organization", "name": "UCLA Anderson School of Management" },
+        { "@type": "Organization", "name": "SoftBank Corp. / BOLDLY Inc." },
+        { "@type": "Organization", "name": "The University of Tokyo" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/ryota-sako",
+        "https://github.com/sakoryota"
+      ]
     }
-    h1, h2 {
-      color: #111;
-    }
-    a {
-      color: #007acc;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    ul {
-      padding-left: 1.2em;
-    }
-  </style>
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <h1>Ryota Sako</h1>
-  <p>Backend Engineer | Autonomous Mobility | Research & Development</p>
+  <!-- Quiet Editorial Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-name">Ryota Sako</a>
 
-  <h2>Education</h2>
-  <ul>
-    <li><strong>The University of Tokyo</strong>, M.Eng. in Aeronautics and Astronautics, GPA: 3.94/4.00 (2020–2022)</li>
-    <li><strong>Tokyo University of Agriculture and Technology</strong>, B.Eng. in Mechanical Systems Engineering, GPA: 3.19/4.00 (WES GPA: 3.53/4.00) (2016–2020)</li>
-  </ul>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a class="nav-link active" href="#top">Home</a>
+        <a class="nav-link" href="#story">Story</a>
+        <a class="nav-link" href="#impact">Work</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#architecture">Systems</a>
+        <a class="nav-link" href="#depth">More</a>
+      </nav>
 
-  <h2>Research Experience</h2>
-  <ul>
-    <li><strong>University of Tokyo</strong>: Developed theoretical FEM-based ENF models for CFRP curved beams. Collaborated with Honda R&D and Nihon University. Published 2 papers in <em>Composite Structures</em>.</li>
-    <li><strong>Tokyo Univ. of Agriculture & Technology</strong>: Applied GMM on Raman spectroscopy data to analyze MWCNT composites.</li>
-    <li><strong>JAXA</strong>: Evaluated MWCNT composites as visiting researcher under Dr. Yuichi Ishida.</li>
-  </ul>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light mode">
+          <span class="theme-label">Paper</span>
+        </button>
 
-  <h2>Work Experience</h2>
-  <ul>
-    <li><strong>SoftBank Corp.</strong> (2023–Present): Built real-time backend systems for Level 4 autonomous buses. Designed departure algorithms, integrated multiple OEMs using Protobuf. Managed AWS infrastructure. Won MVP Award (300k JPY).</li>
-    <li><strong>Hitachi Ltd.</strong> (2022–2023): Created QA automation tools and contributed to backend development with Python and Java.</li>
-  </ul>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <h2>Technical Skills</h2>
-  <ul>
-    <li><strong>Languages:</strong> Python, Golang, Java, C++, MATLAB, Fortran</li>
-    <li><strong>Cloud/DevOps:</strong> AWS (ECS, EKS, Lambda, etc.), Docker, Kubernetes, CI/CD</li>
-    <li><strong>Software:</strong> REST API, GraphQL, streaming tech</li>
-    <li><strong>Analysis:</strong> Composite mechanics, FEM, statistics</li>
-  </ul>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a class="nav-link" href="#top">Home</a>
+    <a class="nav-link" href="#story">Story</a>
+    <a class="nav-link" href="#impact">Work</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#architecture">Systems</a>
+    <a class="nav-link" href="#depth">Research &amp; Credentials</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
 
-  <h2>Honors & Scholarships</h2>
-  <ul>
-    <li>Best Presentation Award, 13th JCCM (2022)</li>
-    <li>Dean's Award (2017), Nakamura, Iwadare, JASSO, UTokyo Emergency Grant</li>
-    <li>Fully funded Thailand Study Abroad Program (2017)</li>
-  </ul>
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO — WARM OBSIDIAN + FIRST-PERSON VOICE + CINEMATIC 3D
+         ==================================================================== -->
+    <section id="top" class="hero">
+      <div class="hero-canvas-wrap" title="Drag to rotate 3D view">
+        <canvas id="scene3d-canvas" aria-label="Interactive 3D autonomous mobility and system architecture visualization"></canvas>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-  <h2>Publications</h2>
-  <ul>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. (2021). Analysis of mode II strain energy release rates in ENF tests of CFRP curved beams. <em>Composite Structures</em>, 281, 115038.</li>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. (2022). Experiments on the mode II fracture toughness in ENF tests of CFRP curved beams. <em>Composite Structures</em>, 292, 115692.</li>
-  </ul>
+      <div class="container hero-main">
+        <div class="hero-copy">
+          <p class="hero-kicker">Software Architect · UCLA Anderson MBA ’28</p>
+          <h1 class="hero-title">
+            I’m Ryota Sako.<br />
+            <em>Building deep tech that moves people.</em>
+          </h1>
+          <p class="hero-sub">
+            I grew up watching the bus lines in my rural Japanese hometown disappear. Years later, I led the engineering behind Japan’s first Level 4 autonomous bus route — and brought bus service back to that same town. Now I’m at UCLA Anderson pairing systems architecture with product leadership.
+          </p>
 
-  <h2>Conferences</h2>
-  <ul>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. "Analytical evaluation of mode I and II fracture toughness of CFRP curved beams," 7th International Conference on Mechanics of Composites, 2021. (Oral)</li>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. "Analytical and experimental evaluation of mode II fracture toughness in curved beam," 46th International Conference and Exposition on Advanced Ceramics and Composites, 2022. (Oral)</li>
-    <li>Sako R, Aoki S, Ogasawara T, Shimamura Y, Inoue T, Ishida Y, Yokozeki T. "Investigation into the strain of multi-walled carbon nanotubes in aligned carbon nanotube/polymer composites using polarized Raman spectroscopy," 62nd JSASS/JSME/JAXA Structures Conference, 2020. (Oral)</li>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. "Analysis of energy release rates in ENF tests of CFRP curved beams," 12th Japan Committee on Composite Materials, 2021. (Oral)</li>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. "Evaluation method of mode II interlaminar fracture toughness of ENF tests for CFRP curved beam," 63rd JSASS/JSME/JAXA Structures Conference, 2021. (Oral)</li>
-    <li>Sako R, Aoki R, Higuchi R, Ueda M, Urushiyama U, Yokozeki T. "Method for measuring interlaminar fracture toughness of CFRP curved beam in ENF tests," 13th Japan Committee on Composite Materials, 2022. (Oral, Best Presentation Award)</li>
-    <li>Sako R, Aoki S, Ogasawara T, Shimamura Y, Inoue T, Ishida Y, Yokozeki T. "Micromechanical Evaluation of CNT Composites Using Raman spectroscopy," 8th Japan Society for Interface Conference, 2019. (Poster)</li>
-    <li>Yokozeki T, Sako R, Ueda M, Urushiyama U. "Evaluation method for mode II interlaminar fracture toughness of CFRP curved beams using ENF tests," Japan Society for Interface Annual Conference, 2021. (Oral, Co-author)</li>
-  </ul>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#story">My Story &amp; Work</a>
+            <a class="text-link" href="https://www.linkedin.com/in/ryota-sako" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="text-link" href="https://github.com/sakoryota" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
 
-  <h2>Workshops</h2>
-  <ul>
-    <li>Fusion of Ideas: Japan–Arizona Tech Partnerships, ASU (2024)</li>
-    <li>UTokyo & BOLDLY Inc. Visit, Texas A&M Univ. (2024)</li>
-  </ul>
+      <div class="container hero-dock-wrap">
+        <div class="hero-dock">
+          <div class="dock-note">
+            <span>Los Angeles, CA</span>
+            <span>·</span>
+            <span>Seeking <strong>Summer 2027 PM / EPM / TPM</strong></span>
+          </div>
 
-  <h2>Certifications</h2>
-  <ul>
-    <li>Applied Information Technology Engineer (IPA)</li>
-    <li>Japan Statistical Society Certificate Level 2</li>
-    <li>Registered Information Security Specialist (IPA)</li>
-    <li>JDLA Deep Learning for GENERAL</li>
-  </ul>
+          <div class="segmented-control" role="group" aria-label="Switch 3D visualization">
+            <button class="scene-btn active" type="button" data-scene="lidar" aria-pressed="true">L4 Fleet</button>
+            <button class="scene-btn" type="button" data-scene="globe" aria-pressed="false">Tokyo — LA</button>
+            <button class="scene-btn" type="button" data-scene="architecture" aria-pressed="false">Systems</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ====================================================================
+         STORY & EDITORIAL PORTRAIT (HUMAN WARMTH + PHOTO FRAME)
+         ==================================================================== -->
+    <section id="story" class="section">
+      <div class="container">
+        <div class="about-grid reveal">
+          <figure id="portrait-frame" class="portrait-frame" style="margin:0;">
+            <img id="portrait-img" class="portrait-img" src="./assets/img/portrait.jpg?v=7" alt="Level 4 autonomous shuttle passing beneath a vermilion shrine torii gate in rural Japan" />
+            <figcaption class="portrait-caption">
+              <span>Rural Japan · Level 4</span>
+              <span>Tokyo → LA</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <span class="section-eyebrow">Why I Build</span>
+            <p class="about-story-lead">
+              Technology only matters when it works for <em>the people standing at the bus stop.</em>
+            </p>
+            <p class="about-p">
+              I studied aerospace engineering at the University of Tokyo because I loved hard physical and mathematical problems — publishing two Q1 papers on carbon-fiber structures with Honda R&amp;D. After a year automating QA systems at Hitachi, I joined SoftBank’s autonomous-mobility startup, BOLDLY, where I grew from software engineer to architect of our remote monitoring platform.
+            </p>
+            <p class="about-p">
+              Along the way, I realized the hardest bottlenecks weren’t in the code. They were in getting regulators, overseas hardware vendors, field operators, and executives moving toward the same goal. That’s what brought me to UCLA Anderson on a full-ride fellowship.
+            </p>
+
+            <div class="verbs-inline">
+              <button class="verb-chip" type="button" data-detail="verb-translate">
+                <div class="verb-chip-top">
+                  <span class="verb-chip-name">Translate</span>
+                  <span class="plus-circle" style="width:26px;height:26px;font-size:0.95rem;" aria-hidden="true">+</span>
+                </div>
+                <p class="verb-chip-desc">Between engineers, execs &amp; 1,000+ operators.</p>
+              </button>
+
+              <button class="verb-chip" type="button" data-detail="verb-gosee">
+                <div class="verb-chip-top">
+                  <span class="verb-chip-name">Go See (現場)</span>
+                  <span class="plus-circle" style="width:26px;height:26px;font-size:0.95rem;" aria-hidden="true">+</span>
+                </div>
+                <p class="verb-chip-desc">Ground AI &amp; product decisions in the field.</p>
+              </button>
+
+              <button class="verb-chip" type="button" data-detail="verb-align">
+                <div class="verb-chip-top">
+                  <span class="verb-chip-name">Align</span>
+                  <span class="plus-circle" style="width:26px;height:26px;font-size:0.95rem;" aria-hidden="true">+</span>
+                </div>
+                <p class="verb-chip-desc">Unify global OEMs &amp; partners on one standard.</p>
+              </button>
+            </div>
+
+            <div class="human-facts">
+              <div>
+                <div class="human-fact-label">Based in</div>
+                <div class="human-fact-value">Westwood, Los Angeles (from Japan)</div>
+              </div>
+              <div>
+                <div class="human-fact-label">Languages</div>
+                <div class="human-fact-value">Japanese (Native) · English (Fluent)</div>
+              </div>
+              <div>
+                <div class="human-fact-label">Outside of work</div>
+                <div class="human-fact-value">Scuba diving (ex-president of 100+ member club)</div>
+              </div>
+              <div>
+                <div class="human-fact-label">Giving back</div>
+                <div class="human-fact-value">Mentor for UTokyo grad applicants · KBSA Director</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SELECTED WORK & IMPACT (BENTO GRID + CLICK + FOR DETAILS)
+         ==================================================================== -->
+    <section id="impact" class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 class="section-title">What I’ve shipped <em>in the real world.</em></h2>
+          </div>
+          <p class="section-sub">Click any card to open the full story, architecture, and numbers.</p>
+        </div>
+
+        <div class="bento-grid">
+          <button class="bento-card bento-card--wide reveal" type="button" data-detail="impact-l4">
+            <div class="bento-top">
+              <span class="bento-tag">Autonomous Mobility · Launch</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">1st in Japan</div>
+              <p class="bento-label">Level 4 Autonomous Bus Route</p>
+              <p class="bento-sub">Led a 6-person cross-functional launch; reused end-to-end across all four Level 4 sites.</p>
+            </div>
+          </button>
+
+          <button class="bento-card bento-card--wide bento-card--accent reveal" type="button" data-detail="impact-mba">
+            <div class="bento-top">
+              <span class="bento-tag">UCLA Anderson MBA ’28</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">Full-Ride</div>
+              <p class="bento-label">Five Full-Funding Scholarships</p>
+              <p class="bento-sub">Covering full tuition and living costs · Director of Inclusive Excellence, KBSA.</p>
+            </div>
+          </button>
+
+          <button class="bento-card reveal" type="button" data-detail="impact-scale">
+            <div class="bento-top">
+              <span class="bento-tag">Fault Isolation</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">4 → 23</div>
+              <p class="bento-label">Sites Unblocked</p>
+              <p class="bento-sub">Supported 267% revenue growth ($6M to $22M).</p>
+            </div>
+          </button>
+
+          <button class="bento-card reveal" type="button" data-detail="impact-serverless">
+            <div class="bento-top">
+              <span class="bento-tag">Serverless AWS</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">−90%</div>
+              <p class="bento-label">Data Query Volume</p>
+              <p class="bento-sub">50 core APIs rebuilt for 10,000+ vehicle scale.</p>
+            </div>
+          </button>
+
+          <button class="bento-card reveal" type="button" data-detail="impact-oem">
+            <div class="bento-top">
+              <span class="bento-tag">Global OEMs</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">−75%</div>
+              <p class="bento-label">Integration Time</p>
+              <p class="bento-sub">40+ models · 6 vendors · 4 countries · Nissan pilot.</p>
+            </div>
+          </button>
+
+          <button class="bento-card bento-card--wide reveal" type="button" data-detail="impact-ai">
+            <div class="bento-top">
+              <span class="bento-tag">Applied AI &amp; Operator UX</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">$43K / yr</div>
+              <p class="bento-label">Saved per L4 Vehicle · 1,000+ Staff Enabled</p>
+              <p class="bento-sub">AI passenger counting and routing UI born from on-site field research.</p>
+            </div>
+          </button>
+
+          <button class="bento-card bento-card--wide reveal" type="button" data-detail="depth-research">
+            <div class="bento-top">
+              <span class="bento-tag">University of Tokyo × Honda R&amp;D</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+            <div>
+              <div class="bento-metric">2 Q1 Papers</div>
+              <p class="bento-label">First &amp; Corresponding Author</p>
+              <p class="bento-sub">Composite Structures (Elsevier) · 8 conference talks · GPA 3.94.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXPERIENCE & EDUCATION (CLEAN INDEX -> CLICK + FOR FULL DETAILS)
+         ==================================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">Journey</span>
+            <h2 class="section-title">Experience &amp; <em>Education.</em></h2>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter career chapters">
+            <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-pill" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
+            <button class="filter-pill" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+            <button class="filter-pill" type="button" data-filter="ai" aria-pressed="false">Applied AI</button>
+            <button class="filter-pill" type="button" data-filter="partnerships" aria-pressed="false">Partnerships</button>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <button class="chapter-row reveal" type="button" data-detail="exp-ucla" data-tags="leadership,partnerships">
+            <div class="chapter-period">
+              <span>2026 – 2028</span>
+              <span class="chapter-loc">Los Angeles, CA</span>
+            </div>
+            <div>
+              <h3 class="chapter-org">UCLA Anderson School of Management</h3>
+              <div class="chapter-role">M.B.A., Full-Time Program</div>
+              <p class="chapter-summary">Full-ride scholar (5 awards) · Director of Inclusive Excellence, KBSA · AnderTech.</p>
+            </div>
+            <span class="plus-circle" aria-hidden="true">+</span>
+          </button>
+
+          <button class="chapter-row reveal" type="button" data-detail="exp-boldly" data-tags="leadership,architecture,ai,partnerships">
+            <div class="chapter-period">
+              <span>2023 – 2026</span>
+              <span class="chapter-loc">Tokyo, Japan</span>
+            </div>
+            <div>
+              <h3 class="chapter-org">SoftBank Corp. — BOLDLY Inc.</h3>
+              <div class="chapter-role">Software Architect &amp; Software Engineer</div>
+              <p class="chapter-summary">Japan’s first L4 bus route · 10k-vehicle serverless redesign · 40+ OEM models · Nissan pilot · Applied AI.</p>
+            </div>
+            <span class="plus-circle" aria-hidden="true">+</span>
+          </button>
+
+          <button class="chapter-row reveal" type="button" data-detail="exp-hitachi" data-tags="leadership,architecture,ai">
+            <div class="chapter-period">
+              <span>2022 – 2023</span>
+              <span class="chapter-loc">Kanagawa, Japan</span>
+            </div>
+            <div>
+              <h3 class="chapter-org">Hitachi, Ltd.</h3>
+              <div class="chapter-role">Software QA Engineer</div>
+              <p class="chapter-summary">Cut manual QA by 50% leading a 5-person agile team · 1st of 30+ teams in business competition.</p>
+            </div>
+            <span class="plus-circle" aria-hidden="true">+</span>
+          </button>
+
+          <button class="chapter-row reveal" type="button" data-detail="exp-utokyo" data-tags="architecture,partnerships">
+            <div class="chapter-period">
+              <span>2020 – 2022</span>
+              <span class="chapter-loc">Tokyo, Japan</span>
+            </div>
+            <div>
+              <h3 class="chapter-org">The University of Tokyo</h3>
+              <div class="chapter-role">M.Eng., Aeronautics and Astronautics · GPA 3.94</div>
+              <p class="chapter-summary">Joint CFRP research with Honda R&amp;D · Two Q1 papers as first author · JCCM Best Presentation.</p>
+            </div>
+            <span class="plus-circle" aria-hidden="true">+</span>
+          </button>
+
+          <button class="chapter-row reveal" type="button" data-detail="exp-tuat" data-tags="leadership,ai,architecture">
+            <div class="chapter-period">
+              <span>2016 – 2020</span>
+              <span class="chapter-loc">Tokyo, Japan</span>
+            </div>
+            <div>
+              <h3 class="chapter-org">TUAT &amp; JAXA</h3>
+              <div class="chapter-role">B.Eng., Mechanical Systems · Visiting Researcher</div>
+              <p class="chapter-summary">Top 4% · Dean’s Award (#1 of 130) · JAXA MWCNT research · Scuba Club President (100+ members).</p>
+            </div>
+            <span class="plus-circle" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SYSTEM ARCHITECTURE BLUEPRINT
+         ==================================================================== -->
+    <section id="architecture" class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">Under the Hood</span>
+            <h2 class="section-title">How I architected <em>fleet scale.</em></h2>
+          </div>
+          <p class="section-sub">Click any layer to inspect the architecture trade-offs and outcomes.</p>
+        </div>
+
+        <div class="arch-panel reveal">
+          <div class="arch-steps" role="group" aria-label="Architecture pipeline layers">
+            <button class="arch-node" type="button" data-arch="oem" aria-pressed="false">
+              <span class="arch-step">Layer 1</span>
+              <h3 class="arch-name">Multi-OEM Edge</h3>
+              <p class="arch-mini">40+ models · 6 vendors</p>
+            </button>
+
+            <button class="arch-node" type="button" data-arch="standard" aria-pressed="false">
+              <span class="arch-step">Layer 2</span>
+              <h3 class="arch-name">Data Standard</h3>
+              <p class="arch-mini">Protobuf · L4 routing APIs</p>
+            </button>
+
+            <button class="arch-node active" type="button" data-arch="serverless" aria-pressed="true">
+              <span class="arch-step">Layer 3</span>
+              <h3 class="arch-name">Serverless Core</h3>
+              <p class="arch-mini">50 APIs · Fault isolation</p>
+            </button>
+
+            <button class="arch-node" type="button" data-arch="operator" aria-pressed="false">
+              <span class="arch-step">Layer 4</span>
+              <h3 class="arch-name">Control &amp; AI</h3>
+              <p class="arch-mini">1,000+ staff · $43K/yr AI</p>
+            </button>
+          </div>
+
+          <div class="arch-output" aria-live="polite">
+            <div>
+              <h3 id="arch-detail-title" class="arch-detail-title"></h3>
+              <p id="arch-detail-desc" class="arch-detail-desc"></p>
+              <div id="arch-detail-tech" class="pill-strip"></div>
+            </div>
+            <div class="arch-impact">
+              <div class="arch-impact-kicker">Measured Impact</div>
+              <p id="arch-detail-impact" class="arch-impact-text"></p>
+            </div>
+          </div>
+
+          <div class="arch-footer">
+            <div class="pill-strip">
+              <span class="tech-pill">Golang</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">AWS Serverless</span>
+              <span class="tech-pill">GraphQL · MQTT · Kafka</span>
+              <span class="tech-pill">Applied AI</span>
+            </div>
+            <button class="text-link" type="button" data-detail="depth-stack">Full technical stack &amp; projects ›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEEP-DIVE TILES
+         ==================================================================== -->
+    <section id="depth" class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">Archive</span>
+            <h2 class="section-title">Publications, honors &amp; <em>stack.</em></h2>
+          </div>
+        </div>
+
+        <div class="depth-grid">
+          <button class="depth-tile reveal" type="button" data-detail="depth-research">
+            <div>
+              <span class="depth-eyebrow">Aerospace R&amp;D</span>
+              <h3 class="depth-title">Publications &amp; Talks</h3>
+              <p class="depth-desc">Two Q1 Elsevier papers with DOIs, eight conference talks, and ASU / Texas A&amp;M workshops.</p>
+            </div>
+            <div class="depth-foot">
+              <span>Inspect 12 records</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </button>
+
+          <button class="depth-tile reveal" type="button" data-detail="depth-honors">
+            <div>
+              <span class="depth-eyebrow">Recognition</span>
+              <h3 class="depth-title">Honors &amp; Certifications</h3>
+              <p class="depth-desc">Five MBA scholarships, Top 2% SoftBank AI, four national certifications, and UTokyo mentorship.</p>
+            </div>
+            <div class="depth-foot">
+              <span>View credentials</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </button>
+
+          <button class="depth-tile reveal" type="button" data-detail="depth-stack">
+            <div>
+              <span class="depth-eyebrow">Engineering</span>
+              <h3 class="depth-title">Tech Stack &amp; Projects</h3>
+              <p class="depth-desc">AWS distributed stack, protocols, open-source Clarity app, and Honda R&amp;D composite research.</p>
+            </div>
+            <div class="depth-foot">
+              <span>Explore stack</span>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HUMAN CONTACT
+         ==================================================================== -->
+    <section id="contact" class="section section--tight">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="section-eyebrow">Say Hello</span>
+          <h2 class="contact-title">Always happy to talk <em>mobility, systems, or coffee in LA.</em></h2>
+          <p class="contact-sub">
+            I’m currently recruiting for Summer 2027 MBA Internships (PM / EPM / TPM) in autonomous mobility, AI platforms, and robotics.
+          </p>
+          <div class="contact-actions">
+            <a class="btn-primary" href="https://www.linkedin.com/in/ryota-sako" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+            <a class="text-link" href="https://github.com/sakoryota" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Ryota Sako · Los Angeles, CA</div>
+      <div>Software Architect · UCLA Anderson MBA ’28</div>
+    </div>
+  </footer>
+
+  <!-- Detail Sheet Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-dialog">
+      <div class="sheet-header">
+        <div>
+          <span id="sheet-kicker" class="sheet-kicker"></span>
+          <h2 id="sheet-title" class="sheet-title"></h2>
+          <p id="sheet-subtitle" class="sheet-subtitle"></p>
+        </div>
+        <button id="sheet-close-btn" class="sheet-close" type="button" aria-label="Close detail sheet">×</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Silent Command Palette (⌘K) -->
+  <div id="cmd-modal" class="modal-backdrop modal-backdrop--top" role="dialog" aria-modal="true" aria-labelledby="cmd-label" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <label id="cmd-label" class="sr-only" for="cmd-input">Command palette</label>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a section, detail sheet, or 3D view..." autocomplete="off" />
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./assets/js/main.js?v=8"></script>
 </body>
 </html>
