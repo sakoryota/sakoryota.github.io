@@ -1,28 +1,28 @@
 import * as THREE from '../vendor/three.module.min.js';
 
 /**
- * Interactive 3D WebGL Engine for Ryota Sako's Portfolio
- * Modes:
- *  1. 'lidar'        — Autonomous Mobility L4 LiDAR Corridor & Serverless Telemetry Cloud
- *  2. 'globe'        — Tokyo (UTokyo · SoftBank/BOLDLY) -> Los Angeles (UCLA Anderson MBA) Geodesic Globe
- *  3. 'architecture' — 10,000+ Vehicle Fault-Isolated Distributed Systems Topology
+ * Interactive 3D WebGL Engine for Ryota Sako's Portfolio (v10)
+ * Fixes from 100-persona audit:
+ *  1. Smooth crossfade + scale/camera easing between L4 Fleet, Tokyo — LA, and Systems (zero 1-frame pop cuts)
+ *  2. Systems 3D mode vertical fibers & pulse spheres dynamically track live rotated node positions (zero detachment)
+ *  3. Theme switch (Obsidian <-> Paper) updates materials & fog in-place (zero rebuildAll flash or position reset)
+ *  4. Active 1-line scene caption metadata (SCENE_META) wired to UI with aria-live
+ *  5. prefers-reduced-motion renders a single static frame and stops requestAnimationFrame completely
+ *  6. Coarse pointer (mobile touch) disables canvas drag-orbit so vertical scrolling never conflicts
  */
 
-const SCENE_META = {
+export const SCENE_META = {
   lidar: {
-    badge: 'WEBGL · L4 LIDAR TELEMETRY',
-    caption: 'Real-time 3D LiDAR point-cloud corridor with autonomous bus trajectories beaming telemetry to a serverless cloud cluster.',
-    coords: '35.6762° N, 139.6503° E · LEVEL 4 OPS',
+    label: 'L4 Fleet',
+    caption: 'Remote-monitoring cloud model: autonomous shuttles beaming route telemetry up to a serverless hub.',
   },
   globe: {
-    badge: 'WEBGL · TOKYO → LOS ANGELES',
-    caption: 'Geodesic trajectory from aerospace engineering & L4 mobility leadership in Tokyo to UCLA Anderson MBA in Los Angeles.',
-    coords: 'TYO 35.68°N → LA 34.07°N · 8,815 KM',
+    label: 'Tokyo — LA',
+    caption: 'Career & OEM network: Tokyo (UTokyo, BOLDLY) to Los Angeles (UCLA Anderson), plus global vendor links.',
   },
   architecture: {
-    badge: 'WEBGL · 10K-SCALE TOPOLOGY',
-    caption: '4-tier fault-isolated architecture: 40+ OEM models → Standard Data Model → 50 Serverless APIs → 23 Sites & 1,000+ Staff.',
-    coords: 'MQTT · PROTOBUF · AWS SERVERLESS',
+    label: 'Systems',
+    caption: '4-tier fault-isolated topology: Multi-OEM Edge → Standard Schema → 50 AWS APIs → 1,000+ Operator UI.',
   },
 };
 
@@ -38,39 +38,39 @@ function latLonToVec3(latDeg, lonDeg, radius) {
 
 function getPalette(theme) {
   if (theme === 'light') {
-    // Warm Stone Paper — Sculptural Graphite + Burnished Amber
     return {
       bg: 0xfaf8f5,
       fog: 0xfaf8f5,
-      cyan: 0x3b352e,
-      blue: 0x8f877d,
-      gold: 0x9a6728,
-      emerald: 0x5c554c,
-      grid: 0xd6cfc4,
-      pointAlpha: 0.62,
-      lineAlpha: 0.34,
+      primary: 0x3b352e,
+      secondary: 0x8f877d,
+      accent: 0x9a6728,
+      tertiary: 0x5c554c,
       blending: THREE.NormalBlending,
+      pointScale: 0.72,
     };
   }
-  // Warm Obsidian Cinema — Warm Ash Silver + Burnished Tungsten Gold (#D6A964)
   return {
     bg: 0x111110,
     fog: 0x111110,
-    cyan: 0xd8d1c5,
-    blue: 0x57524b,
-    gold: 0xd6a964,
-    emerald: 0xa89f91,
-    grid: 0x3b3834,
-    pointAlpha: 0.78,
-    lineAlpha: 0.36,
+    primary: 0xd8d1c5,
+    secondary: 0x57524b,
+    accent: 0xd6a964,
+    tertiary: 0xa89f91,
     blending: THREE.AdditiveBlending,
+    pointScale: 0.85,
   };
 }
 
 export function initScene3D(canvas, callbacks = {}) {
   if (!canvas) return null;
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const isCoarsePointer = Boolean(
+    window.matchMedia && window.matchMedia('(pointer: coarse)').matches
+  );
+
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -79,10 +79,12 @@ export function initScene3D(canvas, callbacks = {}) {
       alpha: true,
       powerPreference: 'high-performance',
     });
-  } catch (err) {
+  } catch {
     renderFallback2D(canvas);
     return {
-      setMode: () => {},
+      setMode: (mode) => {
+        if (callbacks.onModeChange && SCENE_META[mode]) callbacks.onModeChange(mode, SCENE_META[mode]);
+      },
       setTheme: () => {},
       getMeta: (m) => SCENE_META[m] || SCENE_META.lidar,
     };
@@ -95,67 +97,68 @@ export function initScene3D(canvas, callbacks = {}) {
   let rafId = null;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(palette.fog, 0.045);
+  scene.fog = new THREE.FogExp2(palette.fog, 0.042);
 
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
-  camera.position.set(0.8, 3.6, 11.2);
+  const camTargets = {
+    lidar: new THREE.Vector3(0.6, 3.2, 11.0),
+    globe: new THREE.Vector3(0.2, 1.4, 10.6),
+    architecture: new THREE.Vector3(0.4, 1.8, 11.4),
+  };
+  camera.position.copy(camTargets.lidar);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-  // Root container offset slightly to the right on wide desktop so the 3D artwork balances the left typography
   const worldRoot = new THREE.Group();
   scene.add(worldRoot);
 
-  // Subtle ambient & point lights for meshes
-  const ambient = new THREE.AmbientLight(0xffffff, 0.75);
-  scene.add(ambient);
-  const keyLight = new THREE.PointLight(0x38bdf8, 2.2, 40);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+  const keyLight = new THREE.PointLight(0xffffff, 1.8, 42);
   keyLight.position.set(6, 9, 8);
   scene.add(keyLight);
-  const warmLight = new THREE.PointLight(0xf5b82e, 1.4, 35);
+  const warmLight = new THREE.PointLight(0xd6a964, 1.3, 35);
   warmLight.position.set(-7, 4, 6);
   scene.add(warmLight);
 
-  // Groups for each 3D mode
   const groups = {
     lidar: new THREE.Group(),
     globe: new THREE.Group(),
     architecture: new THREE.Group(),
   };
 
+  // Smooth transition weights per scene (0..1)
+  const sceneWeights = { lidar: 1, globe: 0, architecture: 0 };
+  // Track materials by role for in-place theme switching & opacity crossfade
+  const materialRegistry = { lidar: [], globe: [], architecture: [] };
+
   Object.values(groups).forEach((g) => worldRoot.add(g));
 
-  // Animation state holders
+  function registerMat(modeKey, mat, role, baseOpacity) {
+    mat.transparent = true;
+    materialRegistry[modeKey].push({ mat, role, baseOpacity });
+    return mat;
+  }
+
   const anim = {
     shuttles: [],
-    radarRings: [],
-    telemetryPulses: [],
     globePackets: [],
-    archPulses: [],
     archTiers: [],
-    lidarField: null,
+    archLinks: [],
+    lidarPointColors: null,
+    globePointColors: null,
   };
 
   // =========================================================================
-  // SCENE 1: L4 Autonomous Mobility LiDAR Corridor & Serverless Cloud
+  // SCENE 1: L4 Autonomous Mobility Remote-Monitoring Cloud
   // =========================================================================
   function buildLidarScene() {
-    clearGroup(groups.lidar);
-    anim.shuttles = [];
-    anim.radarRings = [];
-    anim.telemetryPulses = [];
-
     const g = groups.lidar;
-
-    // 1. LiDAR Point-Cloud Terrain / Urban Grid
-    const cols = 46;
-    const rows = 46;
+    const cols = 44;
+    const rows = 44;
     const count = cols * rows;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const cCyan = new THREE.Color(palette.cyan);
-    const cBlue = new THREE.Color(palette.blue);
-    const cGold = new THREE.Color(palette.gold);
+    const meta = [];
 
     let ptr = 0;
     for (let ix = 0; ix < cols; ix++) {
@@ -163,40 +166,39 @@ export function initScene3D(canvas, callbacks = {}) {
         const x = (ix - cols / 2) * 0.34;
         const z = (iz - rows / 2) * 0.34;
         const dist = Math.hypot(x, z);
-        // Sculpted urban blocks + gentle wave
-        const block = (Math.abs(Math.sin(x * 0.85)) > 0.78 && Math.abs(Math.cos(z * 0.85)) > 0.78 && dist > 1.8)
-          ? 0.55 + 0.45 * Math.sin(ix * 1.7 + iz * 2.3)
-          : 0;
-        const y = -1.75 + Math.sin(x * 0.42) * Math.cos(z * 0.42) * 0.22 + block;
-
+        const block =
+          Math.abs(Math.sin(x * 0.85)) > 0.78 && Math.abs(Math.cos(z * 0.85)) > 0.78 && dist > 1.8
+            ? 0.52 + 0.42 * Math.sin(ix * 1.7 + iz * 2.3)
+            : 0;
+        const y = -1.75 + Math.sin(x * 0.42) * Math.cos(z * 0.42) * 0.2 + block;
         positions[ptr * 3] = x;
         positions[ptr * 3 + 1] = y;
         positions[ptr * 3 + 2] = z;
-
-        const mixColor = block > 0.2 ? cGold.clone().lerp(cCyan, 0.4) : cBlue.clone().lerp(cCyan, Math.max(0, 1 - dist / 8.5));
-        colors[ptr * 3] = mixColor.r;
-        colors[ptr * 3 + 1] = mixColor.g;
-        colors[ptr * 3 + 2] = mixColor.b;
+        meta.push({ block, dist });
         ptr++;
       }
     }
 
     const pcGeo = new THREE.BufferGeometry();
     pcGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    pcGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const pcMat = new THREE.PointsMaterial({
-      size: 0.082,
-      vertexColors: true,
-      transparent: true,
-      opacity: currentTheme === 'light' ? 0.8 : 0.92,
-      blending: palette.blending,
-      depthWrite: false,
-    });
-    const pointCloud = new THREE.Points(pcGeo, pcMat);
-    g.add(pointCloud);
-    anim.lidarField = pointCloud;
+    const colorAttr = new THREE.BufferAttribute(colors, 3);
+    pcGeo.setAttribute('color', colorAttr);
+    anim.lidarPointColors = { attr: colorAttr, meta };
 
-    // 2. Glowing Autonomous Bus Spline Routes (3 intersecting L4 corridors)
+    const pcMat = registerMat(
+      'lidar',
+      new THREE.PointsMaterial({
+        size: 0.08,
+        vertexColors: true,
+        opacity: 0.86,
+        blending: palette.blending,
+        depthWrite: false,
+      }),
+      'points',
+      0.86
+    );
+    g.add(new THREE.Points(pcGeo, pcMat));
+
     const routeConfigs = [
       {
         pts: [
@@ -206,7 +208,7 @@ export function initScene3D(canvas, callbacks = {}) {
           new THREE.Vector3(3.4, -1.35, -0.9),
           new THREE.Vector3(6.0, -1.35, 1.8),
         ],
-        color: palette.cyan,
+        role: 'primary',
       },
       {
         pts: [
@@ -216,7 +218,7 @@ export function initScene3D(canvas, callbacks = {}) {
           new THREE.Vector3(2.2, -1.35, 2.3),
           new THREE.Vector3(5.2, -1.35, 3.6),
         ],
-        color: palette.gold,
+        role: 'accent',
       },
       {
         pts: [
@@ -226,96 +228,80 @@ export function initScene3D(canvas, callbacks = {}) {
           new THREE.Vector3(-0.9, -1.35, 3.2),
           new THREE.Vector3(-2.8, -1.35, 5.4),
         ],
-        color: palette.emerald,
+        role: 'tertiary',
       },
     ];
 
-    // 3. Floating Serverless Cloud Hub above the fleet
-    const cloudCenter = new THREE.Vector3(0.4, 2.55, 0.1);
-    const cloudCoreGeo = new THREE.OctahedronGeometry(0.52, 1);
-    const cloudCoreMat = new THREE.MeshBasicMaterial({
-      color: palette.cyan,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.78,
-    });
-    const cloudCore = new THREE.Mesh(cloudCoreGeo, cloudCoreMat);
+    const cloudCenter = new THREE.Vector3(0.4, 2.45, 0.1);
+    const cloudCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.5, 1),
+      registerMat('lidar', new THREE.MeshBasicMaterial({ color: palette.primary, wireframe: true, opacity: 0.72 }), 'primary', 0.72)
+    );
     cloudCore.position.copy(cloudCenter);
     g.add(cloudCore);
 
-    const cloudOuterGeo = new THREE.IcosahedronGeometry(1.12, 1);
-    const cloudOuterMat = new THREE.MeshBasicMaterial({
-      color: palette.gold,
-      wireframe: true,
-      transparent: true,
-      opacity: currentTheme === 'light' ? 0.34 : 0.38,
-    });
-    const cloudOuter = new THREE.Mesh(cloudOuterGeo, cloudOuterMat);
+    const cloudOuter = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.08, 1),
+      registerMat('lidar', new THREE.MeshBasicMaterial({ color: palette.accent, wireframe: true, opacity: 0.34 }), 'accent', 0.34)
+    );
     cloudOuter.position.copy(cloudCenter);
     g.add(cloudOuter);
 
-    // Subtle orbital halo around cloud hub
-    const haloGeo = new THREE.RingGeometry(1.42, 1.47, 64);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: palette.cyan,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.4,
-    });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
+    const halo = new THREE.Mesh(
+      new THREE.RingGeometry(1.38, 1.43, 64),
+      registerMat('lidar', new THREE.MeshBasicMaterial({ color: palette.primary, side: THREE.DoubleSide, opacity: 0.34 }), 'primary', 0.34)
+    );
     halo.position.copy(cloudCenter);
     halo.rotation.x = Math.PI / 2.2;
     g.add(halo);
 
     routeConfigs.forEach((cfg, idx) => {
       const curve = new THREE.CatmullRomCurve3(cfg.pts);
-      const sampled = curve.getPoints(90);
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(sampled);
-      const lineMat = new THREE.LineBasicMaterial({
-        color: cfg.color,
-        transparent: true,
-        opacity: 0.72,
-      });
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(84));
+      const lineMat = registerMat(
+        'lidar',
+        new THREE.LineBasicMaterial({ color: palette[cfg.role], opacity: 0.65 }),
+        cfg.role,
+        0.65
+      );
       g.add(new THREE.Line(lineGeo, lineMat));
 
-      // Two autonomous shuttles per corridor
       for (let s = 0; s < 2; s++) {
         const vehicleGroup = new THREE.Group();
-        const bodyGeo = new THREE.BoxGeometry(0.42, 0.19, 0.22);
-        const bodyMat = new THREE.MeshStandardMaterial({
-          color: cfg.color,
-          emissive: cfg.color,
-          emissiveIntensity: 0.65,
-          roughness: 0.25,
-          metalness: 0.6,
-        });
-        const body = new THREE.Mesh(bodyGeo, bodyMat);
-        vehicleGroup.add(body);
+        const bodyMat = registerMat(
+          'lidar',
+          new THREE.MeshStandardMaterial({
+            color: palette[cfg.role],
+            emissive: palette[cfg.role],
+            emissiveIntensity: 0.45,
+            roughness: 0.3,
+            metalness: 0.5,
+            opacity: 0.95,
+          }),
+          cfg.role,
+          0.95
+        );
+        vehicleGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.2), bodyMat));
 
-        // Pulsing LiDAR scan ring around vehicle
-        const ringGeo = new THREE.RingGeometry(0.28, 0.34, 32);
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: cfg.color,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: 0.65,
-        });
-        const ring = new THREE.Mesh(ringGeo, ringMat);
+        const ringMat = registerMat(
+          'lidar',
+          new THREE.MeshBasicMaterial({ color: palette[cfg.role], side: THREE.DoubleSide, opacity: 0.6 }),
+          cfg.role,
+          0.6
+        );
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.26, 0.32, 32), ringMat);
         ring.rotation.x = -Math.PI / 2;
         ring.position.y = -0.06;
         vehicleGroup.add(ring);
         g.add(vehicleGroup);
 
-        // Dynamic telemetry beam from shuttle up to serverless cloud hub
-        const beamGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(),
-          cloudCenter.clone(),
-        ]);
-        const beamMat = new THREE.LineBasicMaterial({
-          color: cfg.color,
-          transparent: true,
-          opacity: 0.22,
-        });
+        const beamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), cloudCenter.clone()]);
+        const beamMat = registerMat(
+          'lidar',
+          new THREE.LineBasicMaterial({ color: palette[cfg.role], opacity: 0.2 }),
+          cfg.role,
+          0.2
+        );
         const beam = new THREE.Line(beamGeo, beamMat);
         g.add(beam);
 
@@ -325,35 +311,28 @@ export function initScene3D(canvas, callbacks = {}) {
           beam,
           curve,
           t: (idx * 0.27 + s * 0.52) % 1,
-          speed: 0.045 + idx * 0.008,
+          speed: 0.042 + idx * 0.007,
           phase: idx * 2.1 + s * Math.PI,
           cloudCenter,
         });
       }
     });
 
-    // Store cloud meshes for gentle spin
     g.userData.cloudCore = cloudCore;
     g.userData.cloudOuter = cloudOuter;
     g.userData.halo = halo;
   }
 
   // =========================================================================
-  // SCENE 2: Tokyo -> Los Angeles Geodesic Career Trajectory Globe
+  // SCENE 2: Tokyo -> Los Angeles Geodesic Trajectory Globe
   // =========================================================================
   function buildGlobeScene() {
-    clearGroup(groups.globe);
-    anim.globePackets = [];
-
     const g = groups.globe;
-    const R = 3.05;
-
-    // 1. Fibonacci Sphere Dot-Matrix Globe
-    const dotCount = 1900;
+    const R = 3.0;
+    const dotCount = 1800;
     const positions = new Float32Array(dotCount * 3);
     const colors = new Float32Array(dotCount * 3);
-    const cCyan = new THREE.Color(palette.cyan);
-    const cBlue = new THREE.Color(palette.blue);
+    const yNorms = new Float32Array(dotCount);
     const goldenRatio = (1 + Math.sqrt(5)) / 2;
 
     for (let i = 0; i < dotCount; i++) {
@@ -362,104 +341,95 @@ export function initScene3D(canvas, callbacks = {}) {
       const x = R * Math.sin(phi) * Math.cos(theta);
       const y = R * Math.cos(phi);
       const z = R * Math.sin(phi) * Math.sin(theta);
-
       positions[i * 3] = x;
       positions[i * 3 + 1] = y;
       positions[i * 3 + 2] = z;
-
-      const mix = cBlue.clone().lerp(cCyan, (y / R + 1) * 0.5);
-      colors[i * 3] = mix.r;
-      colors[i * 3 + 1] = mix.g;
-      colors[i * 3 + 2] = mix.b;
+      yNorms[i] = (y / R + 1) * 0.5;
     }
 
     const spherePtsGeo = new THREE.BufferGeometry();
     spherePtsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    spherePtsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const spherePtsMat = new THREE.PointsMaterial({
-      size: 0.068,
-      vertexColors: true,
-      transparent: true,
-      opacity: currentTheme === 'light' ? 0.82 : 0.92,
-      blending: palette.blending,
-      depthWrite: false,
-    });
-    g.add(new THREE.Points(spherePtsGeo, spherePtsMat));
+    const colorAttr = new THREE.BufferAttribute(colors, 3);
+    spherePtsGeo.setAttribute('color', colorAttr);
+    anim.globePointColors = { attr: colorAttr, yNorms };
 
-    // Wireframe lat/lon cage
-    const cageGeo = new THREE.SphereGeometry(R * 0.992, 24, 16);
-    const cageMat = new THREE.MeshBasicMaterial({
-      color: palette.cyan,
-      wireframe: true,
-      transparent: true,
-      opacity: currentTheme === 'light' ? 0.14 : 0.09,
-    });
-    g.add(new THREE.Mesh(cageGeo, cageMat));
+    const ptsMat = registerMat(
+      'globe',
+      new THREE.PointsMaterial({
+        size: 0.065,
+        vertexColors: true,
+        opacity: 0.86,
+        blending: palette.blending,
+        depthWrite: false,
+      }),
+      'points',
+      0.86
+    );
+    g.add(new THREE.Points(spherePtsGeo, ptsMat));
 
-    // Tilted outer orbital ring
-    const orbitGeo = new THREE.TorusGeometry(R + 0.65, 0.012, 12, 120);
-    const orbitMat = new THREE.MeshBasicMaterial({
-      color: palette.gold,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const orbitRing = new THREE.Mesh(orbitGeo, orbitMat);
+    const cageMat = registerMat(
+      'globe',
+      new THREE.MeshBasicMaterial({ color: palette.primary, wireframe: true, opacity: 0.09 }),
+      'primary',
+      0.09
+    );
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.992, 24, 16), cageMat));
+
+    const orbitMat = registerMat(
+      'globe',
+      new THREE.MeshBasicMaterial({ color: palette.accent, opacity: 0.44 }),
+      'accent',
+      0.44
+    );
+    const orbitRing = new THREE.Mesh(new THREE.TorusGeometry(R + 0.62, 0.012, 12, 120), orbitMat);
     orbitRing.rotation.x = Math.PI / 2.6;
     orbitRing.rotation.y = 0.35;
     g.add(orbitRing);
 
-    // 2. Tokyo & Los Angeles Beacons + Pacific Geodesic Arc
     const tokyo = latLonToVec3(35.6762, 139.6503, R);
     const la = latLonToVec3(34.0703, -118.4468, R);
 
     [
-      { pos: tokyo, color: palette.cyan },
-      { pos: la, color: palette.gold },
-    ].forEach(({ pos, color }) => {
-      const beaconGeo = new THREE.SphereGeometry(0.11, 16, 16);
-      const beaconMat = new THREE.MeshBasicMaterial({ color });
-      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+      { pos: tokyo, role: 'primary' },
+      { pos: la, role: 'accent' },
+    ].forEach(({ pos, role }) => {
+      const bMat = registerMat('globe', new THREE.MeshBasicMaterial({ color: palette[role], opacity: 0.95 }), role, 0.95);
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), bMat);
       beacon.position.copy(pos);
       g.add(beacon);
 
-      const haloGeo = new THREE.RingGeometry(0.18, 0.25, 32);
-      const haloMat = new THREE.MeshBasicMaterial({
-        color,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.78,
-      });
-      const haloMesh = new THREE.Mesh(haloGeo, haloMat);
+      const hMat = registerMat(
+        'globe',
+        new THREE.MeshBasicMaterial({ color: palette[role], side: THREE.DoubleSide, opacity: 0.72 }),
+        role,
+        0.72
+      );
+      const haloMesh = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.25, 32), hMat);
       haloMesh.position.copy(pos.clone().multiplyScalar(1.015));
       haloMesh.lookAt(pos.clone().multiplyScalar(2));
       g.add(haloMesh);
     });
 
-    // Build smooth great-circle elevated arc from Tokyo to Los Angeles
     const arcPts = [];
-    const steps = 64;
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
+    for (let i = 0; i <= 64; i++) {
+      const t = i / 64;
       const p = new THREE.Vector3().lerpVectors(tokyo, la, t).normalize();
-      const elevation = Math.sin(Math.PI * t) * 1.15;
-      p.multiplyScalar(R + elevation);
+      p.multiplyScalar(R + Math.sin(Math.PI * t) * 1.12);
       arcPts.push(p);
     }
     const arcCurve = new THREE.CatmullRomCurve3(arcPts);
-    const arcTubeGeo = new THREE.TubeGeometry(arcCurve, 72, 0.025, 8, false);
-    const arcTubeMat = new THREE.MeshBasicMaterial({
-      color: palette.gold,
-      transparent: true,
-      opacity: 0.9,
-    });
-    g.add(new THREE.Mesh(arcTubeGeo, arcTubeMat));
+    g.add(
+      new THREE.Mesh(
+        new THREE.TubeGeometry(arcCurve, 72, 0.024, 8, false),
+        registerMat('globe', new THREE.MeshBasicMaterial({ color: palette.accent, opacity: 0.88 }), 'accent', 0.88)
+      )
+    );
 
-    // Secondary partner arcs (Tokyo -> China / Europe / Arizona / Texas)
     const secondaryCities = [
-      latLonToVec3(33.4255, -111.94, R), // ASU, Arizona
-      latLonToVec3(30.6187, -96.3365, R), // Texas A&M
-      latLonToVec3(59.437, 24.7536, R), // Estonia (OEM partner)
-      latLonToVec3(48.8566, 2.3522, R), // France (OEM partner)
+      latLonToVec3(33.4255, -111.94, R),
+      latLonToVec3(30.6187, -96.3365, R),
+      latLonToVec3(59.437, 24.7536, R),
+      latLonToVec3(48.8566, 2.3522, R),
     ];
 
     secondaryCities.forEach((dest) => {
@@ -467,166 +437,226 @@ export function initScene3D(canvas, callbacks = {}) {
       for (let i = 0; i <= 32; i++) {
         const t = i / 32;
         const p = new THREE.Vector3().lerpVectors(tokyo, dest, t).normalize();
-        p.multiplyScalar(R + Math.sin(Math.PI * t) * 0.55);
+        p.multiplyScalar(R + Math.sin(Math.PI * t) * 0.54);
         pts.push(p);
       }
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      const lineMat = new THREE.LineBasicMaterial({
-        color: palette.cyan,
-        transparent: true,
-        opacity: 0.34,
-      });
-      g.add(new THREE.Line(lineGeo, lineMat));
+      g.add(
+        new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          registerMat('globe', new THREE.LineBasicMaterial({ color: palette.primary, opacity: 0.3 }), 'primary', 0.3)
+        )
+      );
     });
 
-    // Traveling luminous packets along Tokyo -> LA arc
     for (let i = 0; i < 4; i++) {
-      const pktGeo = new THREE.SphereGeometry(0.085, 12, 12);
-      const pktMat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? palette.gold : palette.cyan });
-      const pkt = new THREE.Mesh(pktGeo, pktMat);
+      const role = i % 2 === 0 ? 'accent' : 'primary';
+      const pkt = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 12, 12),
+        registerMat('globe', new THREE.MeshBasicMaterial({ color: palette[role], opacity: 0.95 }), role, 0.95)
+      );
       g.add(pkt);
-      anim.globePackets.push({ mesh: pkt, curve: arcCurve, t: i * 0.25, speed: 0.2 });
+      anim.globePackets.push({ mesh: pkt, curve: arcCurve, t: i * 0.25, speed: 0.18 });
     }
 
-    // Orient globe so Pacific (Tokyo + LA) faces camera clearly
     g.rotation.y = -2.45;
     g.rotation.x = 0.28;
     g.userData.orbitRing = orbitRing;
   }
 
   // =========================================================================
-  // SCENE 3: 4-Tier 10,000+ Scale Distributed Architecture Topology
+  // SCENE 3: 4-Tier Distributed Systems Topology (FIXED: Dynamic Connected Lines)
   // =========================================================================
   function buildArchitectureScene() {
-    clearGroup(groups.architecture);
-    anim.archPulses = [];
-    anim.archTiers = [];
-
     const g = groups.architecture;
 
     const tiers = [
-      { y: -2.1, radius: 3.0, nodes: 10, color: palette.emerald }, // Tier 1: 40+ OEM Vehicles / 6 Vendors
-      { y: -0.7, radius: 2.3, nodes: 8, color: palette.cyan },     // Tier 2: Standard Data Model (MQTT/Protobuf)
-      { y: 0.75, radius: 1.9, nodes: 8, color: palette.blue },     // Tier 3: 50 Serverless AWS APIs (Fault-Isolated)
-      { y: 2.15, radius: 1.25, nodes: 5, color: palette.gold },    // Tier 4: 23 Sites & 1,000+ Operator Control Plane
+      { y: -2.05, radius: 2.95, nodes: 10, role: 'tertiary' }, // Tier 1: Multi-OEM Edge
+      { y: -0.68, radius: 2.28, nodes: 8, role: 'primary' },   // Tier 2: Standard Schema
+      { y: 0.72, radius: 1.85, nodes: 8, role: 'secondary' },  // Tier 3: Serverless AWS Core
+      { y: 2.1, radius: 1.22, nodes: 5, role: 'accent' },      // Tier 4: Operator Control & AI
     ];
 
-    const tierNodePositions = [];
+    const tierNodeMeta = [];
 
     tiers.forEach((tier, tIdx) => {
       const tierGroup = new THREE.Group();
       tierGroup.position.y = tier.y;
 
-      // Translucent architectural ring platform
-      const ringGeo = new THREE.TorusGeometry(tier.radius, 0.015, 10, 80);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: tier.color,
-        transparent: true,
-        opacity: 0.62,
-      });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
+      const ringMat = registerMat(
+        'architecture',
+        new THREE.MeshBasicMaterial({ color: palette[tier.role], opacity: 0.56 }),
+        tier.role,
+        0.56
+      );
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(tier.radius, 0.015, 10, 80), ringMat);
       ring.rotation.x = Math.PI / 2;
       tierGroup.add(ring);
 
-      const positions = [];
+      const nodeList = [];
       for (let i = 0; i < tier.nodes; i++) {
-        const angle = (i / tier.nodes) * Math.PI * 2 + tIdx * 0.35;
-        const x = Math.cos(angle) * tier.radius;
-        const z = Math.sin(angle) * tier.radius;
-        const worldPos = new THREE.Vector3(x, tier.y, z);
-        positions.push(worldPos);
+        const baseAngle = (i / tier.nodes) * Math.PI * 2 + tIdx * 0.35;
+        const x = Math.cos(baseAngle) * tier.radius;
+        const z = Math.sin(baseAngle) * tier.radius;
 
-        const nodeGeo = tIdx === 2
-          ? new THREE.BoxGeometry(0.24, 0.24, 0.24)
-          : new THREE.OctahedronGeometry(0.16, 0);
-        const nodeMat = new THREE.MeshStandardMaterial({
-          color: tier.color,
-          emissive: tier.color,
-          emissiveIntensity: 0.55,
-          roughness: 0.3,
-          metalness: 0.5,
-        });
+        const nodeGeo = tIdx === 2 ? new THREE.BoxGeometry(0.24, 0.24, 0.24) : new THREE.OctahedronGeometry(0.16, 0);
+        const nodeMat = registerMat(
+          'architecture',
+          new THREE.MeshStandardMaterial({
+            color: palette[tier.role],
+            emissive: palette[tier.role],
+            emissiveIntensity: 0.45,
+            roughness: 0.3,
+            metalness: 0.5,
+            opacity: 0.95,
+          }),
+          tier.role,
+          0.95
+        );
         const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
         nodeMesh.position.set(x, 0, z);
         tierGroup.add(nodeMesh);
+
+        nodeList.push({ tierGroup, baseAngle, radius: tier.radius, y: tier.y });
       }
 
       g.add(tierGroup);
-      anim.archTiers.push({ group: tierGroup, speed: (tIdx % 2 === 0 ? 1 : -1) * (0.08 + tIdx * 0.02) });
-      tierNodePositions.push(positions);
+      anim.archTiers.push({
+        group: tierGroup,
+        speed: (tIdx % 2 === 0 ? 1 : -1) * (0.06 + tIdx * 0.016),
+      });
+      tierNodeMeta.push(nodeList);
     });
 
-    // Vertical interconnect fibers + flowing data packets between tiers
-    for (let t = 0; t < tierNodePositions.length - 1; t++) {
-      const lower = tierNodePositions[t];
-      const upper = tierNodePositions[t + 1];
+    // Dynamic vertical interconnect fibers & pulse spheres whose endpoints recompute from live tier rotation
+    for (let t = 0; t < tierNodeMeta.length - 1; t++) {
+      const lower = tierNodeMeta[t];
+      const upper = tierNodeMeta[t + 1];
+      const upperRole = tiers[t + 1].role;
 
-      lower.forEach((p1, idx) => {
-        const p2 = upper[idx % upper.length];
-        const lineGeo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
-        const lineMat = new THREE.LineBasicMaterial({
-          color: tiers[t + 1].color,
-          transparent: true,
-          opacity: 0.25,
-        });
-        g.add(new THREE.Line(lineGeo, lineMat));
+      lower.forEach((n1, idx) => {
+        const n2 = upper[idx % upper.length];
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const lineMat = registerMat(
+          'architecture',
+          new THREE.LineBasicMaterial({ color: palette[upperRole], opacity: 0.26 }),
+          upperRole,
+          0.26
+        );
+        const line = new THREE.Line(lineGeo, lineMat);
+        g.add(line);
 
+        let pulseMesh = null;
         if (idx % 2 === 0) {
-          const pktGeo = new THREE.SphereGeometry(0.06, 8, 8);
-          const pktMat = new THREE.MeshBasicMaterial({ color: tiers[t + 1].color });
-          const pkt = new THREE.Mesh(pktGeo, pktMat);
-          g.add(pkt);
-          anim.archPulses.push({
-            mesh: pkt,
-            start: p1,
-            end: p2,
-            t: (idx * 0.19 + t * 0.33) % 1,
-            speed: 0.32 + t * 0.08,
-          });
+          pulseMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.058, 8, 8),
+            registerMat('architecture', new THREE.MeshBasicMaterial({ color: palette[upperRole], opacity: 0.95 }), upperRole, 0.95)
+          );
+          g.add(pulseMesh);
         }
+
+        anim.archLinks.push({
+          n1,
+          n2,
+          line,
+          pulseMesh,
+          t: (idx * 0.19 + t * 0.33) % 1,
+          speed: 0.3 + t * 0.07,
+        });
       });
     }
   }
 
-  function clearGroup(group) {
-    while (group.children.length > 0) {
-      const child = group.children[0];
-      group.remove(child);
-      if (child.geometry) child.geometry.dispose();
-      if (child.material) {
-        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-        else child.material.dispose();
+  // Update vertex colors & material colors in-place (zero rebuildAll flash!)
+  function applyThemeColorsInPlace() {
+    scene.fog.color.setHex(palette.fog);
+    const cPrimary = new THREE.Color(palette.primary);
+    const cSecondary = new THREE.Color(palette.secondary);
+    const cAccent = new THREE.Color(palette.accent);
+
+    if (anim.lidarPointColors) {
+      const { attr, meta } = anim.lidarPointColors;
+      for (let i = 0; i < meta.length; i++) {
+        const { block, dist } = meta[i];
+        const col =
+          block > 0.2
+            ? cAccent.clone().lerp(cPrimary, 0.38)
+            : cSecondary.clone().lerp(cPrimary, Math.max(0, 1 - dist / 8.5));
+        attr.setXYZ(i, col.r, col.g, col.b);
       }
+      attr.needsUpdate = true;
     }
-  }
 
-  function rebuildAll() {
-    scene.fog = new THREE.FogExp2(palette.fog, 0.042);
-    buildLidarScene();
-    buildGlobeScene();
-    buildArchitectureScene();
-    applyModeVisibility();
-  }
+    if (anim.globePointColors) {
+      const { attr, yNorms } = anim.globePointColors;
+      for (let i = 0; i < yNorms.length; i++) {
+        const col = cSecondary.clone().lerp(cPrimary, yNorms[i]);
+        attr.setXYZ(i, col.r, col.g, col.b);
+      }
+      attr.needsUpdate = true;
+    }
 
-  function applyModeVisibility() {
-    Object.entries(groups).forEach(([key, group]) => {
-      group.visible = key === currentMode;
+    Object.keys(materialRegistry).forEach((modeKey) => {
+      materialRegistry[modeKey].forEach(({ mat, role }) => {
+        if (role === 'points') {
+          mat.blending = palette.blending;
+          mat.needsUpdate = true;
+          return;
+        }
+        const hex = palette[role] ?? palette.primary;
+        if (mat.color) mat.color.setHex(hex);
+        if (mat.emissive) mat.emissive.setHex(hex);
+      });
     });
-    if (callbacks.onModeChange) {
-      callbacks.onModeChange(currentMode, SCENE_META[currentMode]);
-    }
   }
 
-  // Pointer parallax + click-and-drag orbit
-  const pointer = { x: 0, y: 0, dragging: false, lastX: 0, lastY: 0, rotY: 0, rotX: 0 };
+  function applySceneWeights() {
+    Object.keys(groups).forEach((modeKey) => {
+      const w = sceneWeights[modeKey];
+      const g = groups[modeKey];
+      g.visible = w > 0.005;
+      // Subtle scale lift during crossfade (0.94 -> 1.0)
+      const s = 0.94 + 0.06 * w;
+      g.scale.setScalar(s);
+      materialRegistry[modeKey].forEach(({ mat, baseOpacity }) => {
+        mat.opacity = baseOpacity * w;
+      });
+    });
+  }
+
+  // Compute live world-local coordinates of an architecture tier node (fixes detached lines!)
+  const tmpP1 = new THREE.Vector3();
+  const tmpP2 = new THREE.Vector3();
+  function updateArchLinks(dt, speedFactor) {
+    anim.archLinks.forEach((link) => {
+      const a1 = link.n1.baseAngle - link.n1.tierGroup.rotation.y;
+      const a2 = link.n2.baseAngle - link.n2.tierGroup.rotation.y;
+      tmpP1.set(Math.cos(a1) * link.n1.radius, link.n1.y, Math.sin(a1) * link.n1.radius);
+      tmpP2.set(Math.cos(a2) * link.n2.radius, link.n2.y, Math.sin(a2) * link.n2.radius);
+
+      const posAttr = link.line.geometry.attributes.position;
+      posAttr.setXYZ(0, tmpP1.x, tmpP1.y, tmpP1.z);
+      posAttr.setXYZ(1, tmpP2.x, tmpP2.y, tmpP2.z);
+      posAttr.needsUpdate = true;
+
+      if (link.pulseMesh) {
+        link.t = (link.t + dt * link.speed * speedFactor) % 1;
+        link.pulseMesh.position.lerpVectors(tmpP1, tmpP2, link.t);
+      }
+    });
+  }
+
+  // Pointer parallax + desktop-only drag orbit (mobile scroll stays 100% free!)
+  const pointer = { x: 0, y: 0, dragging: false, lastX: 0, lastY: 0, targetRotY: 0, targetRotX: 0 };
 
   function onPointerDown(e) {
+    if (isCoarsePointer || e.pointerType === 'touch') return;
     pointer.dragging = true;
     pointer.lastX = e.clientX;
     pointer.lastY = e.clientY;
   }
 
   function onPointerMove(e) {
+    if (e.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
       pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -635,8 +665,8 @@ export function initScene3D(canvas, callbacks = {}) {
     if (pointer.dragging) {
       const dx = e.clientX - pointer.lastX;
       const dy = e.clientY - pointer.lastY;
-      pointer.rotY += dx * 0.006;
-      pointer.rotX = THREE.MathUtils.clamp(pointer.rotX + dy * 0.004, -0.55, 0.55);
+      pointer.targetRotY += dx * 0.0055;
+      pointer.targetRotX = THREE.MathUtils.clamp(pointer.targetRotX + dy * 0.0038, -0.5, 0.5);
       pointer.lastX = e.clientX;
       pointer.lastY = e.clientY;
     }
@@ -650,7 +680,6 @@ export function initScene3D(canvas, callbacks = {}) {
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerup', onPointerUp, { passive: true });
 
-  // Resize handler
   function resize() {
     const parent = canvas.parentElement;
     if (!parent) return;
@@ -661,66 +690,70 @@ export function initScene3D(canvas, callbacks = {}) {
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
 
-    // Offset artwork subtly to the right on wide desktop so it frames cleanly beside the Apple-minimal left hero copy
     worldRoot.position.x = w > 960 ? 2.75 : 0;
-    worldRoot.position.y = w > 960 ? 0.25 : 0.35;
-    const scale = w < 640 ? 0.78 : w < 960 ? 0.92 : 1.12;
+    worldRoot.position.y = w > 960 ? 0.2 : 0.35;
+    const scale = w < 640 ? 0.76 : w < 960 ? 0.9 : 1.08;
     worldRoot.scale.setScalar(scale);
+    if (prefersReduced) {
+      renderer.render(scene, camera);
+    }
   }
 
   window.addEventListener('resize', resize, { passive: true });
 
-  // Pause rendering when hero scrolled off-screen
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0].isIntersecting;
+        if (isVisible && !prefersReduced && !rafId) {
+          clock.getDelta();
+          tick();
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
       },
       { threshold: 0.02 }
     );
     obs.observe(canvas);
   }
 
-  rebuildAll();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && isVisible && !prefersReduced && !rafId) {
+      clock.getDelta();
+      tick();
+    }
+  });
+
+  buildLidarScene();
+  buildGlobeScene();
+  buildArchitectureScene();
+  applyThemeColorsInPlace();
+  updateArchLinks(0, 0);
+  applySceneWeights();
   resize();
 
-  const clock = new THREE.Clock();
+  if (callbacks.onModeChange) {
+    callbacks.onModeChange(currentMode, SCENE_META[currentMode]);
+  }
 
-  function tick() {
-    rafId = requestAnimationFrame(tick);
-    if (!isVisible) return;
-
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.elapsedTime;
-    const speedFactor = prefersReduced ? 0.1 : 0.55;
-
-    // Gentle camera parallax
-    const targetCamX = pointer.x * 0.65;
-    const targetCamY = 3.15 - pointer.y * 0.45;
-    camera.position.x += (targetCamX - camera.position.x) * 0.04;
-    camera.position.y += (targetCamY - camera.position.y) * 0.04;
-    camera.lookAt(worldRoot.position.x * 0.35, 0.1, 0);
-
-    // Smoothly blend user orbit rotation
-    worldRoot.rotation.y += (pointer.rotY - worldRoot.rotation.y) * 0.08;
-    worldRoot.rotation.x += (pointer.rotX - worldRoot.rotation.x) * 0.08;
-
-    if (currentMode === 'lidar') {
+  // Position shuttles & packets for initial frame
+  function stepObjects(dt, elapsed, speedFactor) {
+    // 1. L4 Fleet
+    if (groups.lidar.visible) {
       const g = groups.lidar;
-      if (!pointer.dragging) {
-        g.rotation.y += dt * 0.075 * speedFactor;
-      }
+      if (!pointer.dragging) g.rotation.y += dt * 0.065 * speedFactor;
       if (g.userData.cloudCore) {
-        g.userData.cloudCore.rotation.y += dt * 0.45 * speedFactor;
-        g.userData.cloudCore.rotation.x += dt * 0.25 * speedFactor;
+        g.userData.cloudCore.rotation.y += dt * 0.36 * speedFactor;
+        g.userData.cloudCore.rotation.x += dt * 0.2 * speedFactor;
       }
-      if (g.userData.cloudOuter) {
-        g.userData.cloudOuter.rotation.y -= dt * 0.22 * speedFactor;
-      }
-      if (g.userData.halo) {
-        g.userData.halo.rotation.z += dt * 0.35 * speedFactor;
-      }
+      if (g.userData.cloudOuter) g.userData.cloudOuter.rotation.y -= dt * 0.18 * speedFactor;
+      if (g.userData.halo) g.userData.halo.rotation.z += dt * 0.28 * speedFactor;
 
+      const w = sceneWeights.lidar;
       anim.shuttles.forEach((s) => {
         s.t = (s.t + dt * s.speed * speedFactor) % 1;
         const pos = s.curve.getPointAt(s.t);
@@ -728,59 +761,120 @@ export function initScene3D(canvas, callbacks = {}) {
         s.group.position.copy(pos);
         s.group.lookAt(nextPos);
 
-        const pulse = 1 + 0.55 * ((Math.sin(elapsed * 3.0 + s.phase) + 1) * 0.5);
+        const pulse = 1 + 0.5 * ((Math.sin(elapsed * 2.6 + s.phase) + 1) * 0.5);
         s.ring.scale.setScalar(pulse);
-        s.ring.material.opacity = 0.72 - (pulse - 1) * 0.9;
+        s.ring.material.opacity = Math.max(0.05, 0.65 - (pulse - 1) * 0.85) * w;
 
         const attr = s.beam.geometry.attributes.position;
         attr.setXYZ(0, pos.x, pos.y + 0.12, pos.z);
         attr.setXYZ(1, s.cloudCenter.x, s.cloudCenter.y, s.cloudCenter.z);
         attr.needsUpdate = true;
       });
-    } else if (currentMode === 'globe') {
+    }
+
+    // 2. Globe
+    if (groups.globe.visible) {
       const g = groups.globe;
-      if (!pointer.dragging) {
-        g.rotation.y += dt * 0.14 * speedFactor;
-      }
-      if (g.userData.orbitRing) {
-        g.userData.orbitRing.rotation.z += dt * 0.18 * speedFactor;
-      }
+      if (!pointer.dragging) g.rotation.y += dt * 0.11 * speedFactor;
+      if (g.userData.orbitRing) g.userData.orbitRing.rotation.z += dt * 0.14 * speedFactor;
       anim.globePackets.forEach((p) => {
         p.t = (p.t + dt * p.speed * speedFactor) % 1;
         p.mesh.position.copy(p.curve.getPointAt(p.t));
       });
-    } else if (currentMode === 'architecture') {
+    }
+
+    // 3. Systems Topology (nodes + dynamically connected fibers stay 100% locked!)
+    if (groups.architecture.visible) {
       const g = groups.architecture;
-      if (!pointer.dragging) {
-        g.rotation.y += dt * 0.12 * speedFactor;
-      }
+      if (!pointer.dragging) g.rotation.y += dt * 0.09 * speedFactor;
       anim.archTiers.forEach((tier) => {
         tier.group.rotation.y += dt * tier.speed * speedFactor;
       });
-      anim.archPulses.forEach((p) => {
-        p.t = (p.t + dt * p.speed * speedFactor) % 1;
-        p.mesh.position.lerpVectors(p.start, p.end, p.t);
-      });
+      updateArchLinks(dt, speedFactor);
     }
+  }
 
+  // Initial static placement (even when prefers-reduced-motion is active!)
+  stepObjects(0, 0, 0);
+  renderer.render(scene, camera);
+
+  const clock = new THREE.Clock();
+
+  function tick() {
+    if (!isVisible || document.hidden) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.elapsedTime;
+    const speedFactor = 0.6;
+
+    // Smooth crossfade weights (~380ms eased blend, zero 1-frame hard cut!)
+    let weightsChanged = false;
+    Object.keys(sceneWeights).forEach((key) => {
+      const target = key === currentMode ? 1 : 0;
+      const diff = target - sceneWeights[key];
+      if (Math.abs(diff) > 0.002) {
+        sceneWeights[key] += diff * Math.min(1, dt * 7.5);
+        weightsChanged = true;
+      } else if (sceneWeights[key] !== target) {
+        sceneWeights[key] = target;
+        weightsChanged = true;
+      }
+    });
+    if (weightsChanged) applySceneWeights();
+
+    // Smooth camera interpolation toward active mode's ideal framing + subtle pointer parallax
+    const camGoal = camTargets[currentMode] || camTargets.lidar;
+    camera.position.x += (camGoal.x + pointer.x * 0.55 - camera.position.x) * 0.055;
+    camera.position.y += (camGoal.y - pointer.y * 0.38 - camera.position.y) * 0.055;
+    camera.position.z += (camGoal.z - camera.position.z) * 0.055;
+    camera.lookAt(worldRoot.position.x * 0.35, 0.08, 0);
+
+    // Gentle damped orbit rotation (never snaps abruptly!)
+    worldRoot.rotation.y += (pointer.targetRotY - worldRoot.rotation.y) * 0.07;
+    worldRoot.rotation.x += (pointer.targetRotX - worldRoot.rotation.x) * 0.07;
+
+    stepObjects(dt, elapsed, speedFactor);
     renderer.render(scene, camera);
   }
 
-  tick();
+  // Respect prefers-reduced-motion strictly: stop RAF loop when user requests reduced motion
+  if (!prefersReduced) {
+    tick();
+  }
 
   return {
     setMode(mode) {
-      if (!groups[mode]) return;
+      if (!groups[mode] || mode === currentMode) return;
       currentMode = mode;
-      pointer.rotX = 0;
-      pointer.rotY = 0;
-      applyModeVisibility();
+      // Smoothly ease orbit back toward neutral instead of snapping
+      pointer.targetRotX *= 0.25;
+      pointer.targetRotY *= 0.25;
+      if (prefersReduced) {
+        Object.keys(sceneWeights).forEach((k) => {
+          sceneWeights[k] = k === currentMode ? 1 : 0;
+        });
+        camera.position.copy(camTargets[currentMode]);
+        camera.lookAt(worldRoot.position.x * 0.35, 0.08, 0);
+        applySceneWeights();
+        renderer.render(scene, camera);
+      }
+      if (callbacks.onModeChange) {
+        callbacks.onModeChange(currentMode, SCENE_META[currentMode]);
+      }
     },
     setTheme(theme) {
       if (theme === currentTheme) return;
       currentTheme = theme;
       palette = getPalette(theme);
-      rebuildAll();
+      applyThemeColorsInPlace();
+      applySceneWeights();
+      if (prefersReduced) {
+        renderer.render(scene, camera);
+      }
     },
     getMeta(mode) {
       return SCENE_META[mode] || SCENE_META.lidar;
@@ -795,9 +889,6 @@ export function initScene3D(canvas, callbacks = {}) {
   };
 }
 
-/**
- * Clean 2D isometric fallback if WebGL is unavailable in an environment
- */
 function renderFallback2D(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -808,10 +899,10 @@ function renderFallback2D(canvas) {
 
   const cx = canvas.width * 0.72;
   const cy = canvas.height * 0.5;
-  for (let r = 60; r <= 280; r += 55) {
+  for (let r = 60; r <= 260; r += 50) {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+    ctx.strokeStyle = 'rgba(214, 169, 100, 0.24)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
   }

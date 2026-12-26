@@ -1,154 +1,32 @@
-import { initScene3D } from './scene3d.js?v=6';
+import { initScene3D } from './scene3d.js?v=11';
 
 /**
- * Progressive-Disclosure Detail Sheets Data (100% verified against authoritative resume & papers)
+ * Ryota Sako Portfolio Controller (v10)
+ * Part 1: Clean Background Detail Sheets (no club-in-tech bugs, honest scope & attribution)
+ * Part 2: Interactive Engineering Proof Lab:
+ *   - Module 1: Live Fault-Isolation & Scale Simulator (Legacy 4 Sites vs Isolated 23 Sites / 10k Target)
+ *   - Module 2: Multi-OEM Protocol Normalizer (France / Estonia / Japan -> Canonical Protobuf Schema)
+ *   - Module 3: Architect x PM Decision Memos (CEO Cost Pitch / Field AI / Nissan Without Authority)
  */
+
 const DETAIL_SHEETS = {
-  // ---- IMPACT BENTO CARDS ----
-  'impact-l4': {
-    kicker: 'Program Leadership & Launch',
-    title: 'Japan’s First Level 4 Autonomous Bus Route',
-    subtitle: 'SoftBank Corp. / BOLDLY Inc. · Tokyo, Japan',
-    stats: [
-      { val: '1st in Japan', lbl: 'Commercial L4 Bus Route' },
-      { val: '6-Person', lbl: 'Cross-Functional Team Led' },
-      { val: '4 / 4 Sites', lbl: 'End-to-End API Reuse' },
-    ],
-    paragraphs: [
-      'Led a 6-person cross-functional team to translate Japan’s newly enacted Level 4 autonomous driving regulations into concrete vehicle-connection and routing APIs.',
-      'Validated the entire remote-monitoring and dispatch workflow end-to-end in the field, establishing a repeatable blueprint reused across all four Level 4 deployment sites—including bringing autonomous bus service back to my own rural hometown.',
-    ],
-    tech: ['Golang', 'MQTT', 'Protocol Buffers', 'L4 Compliance', 'Cross-Functional Launch'],
-  },
-  'impact-scale': {
-    kicker: 'Systems Architecture · Fault Isolation',
-    title: '4 → 23 Sites Unblocked & 267% Revenue Growth',
-    subtitle: 'Backend Re-Architecture · SoftBank / BOLDLY',
-    stats: [
-      { val: '4 → 23', lbl: 'Deployment Sites Scaled' },
-      { val: '+267%', lbl: 'Revenue Growth (2 Yrs)' },
-      { val: '$6M → $22M', lbl: 'Company Revenue Trajectory' },
-    ],
-    paragraphs: [
-      'Diagnosed a critical architectural bottleneck where a single high-load autonomous vehicle could stall telemetry processing for all other vehicles across the platform.',
-      'Directed a fault-isolated backend re-architecture isolating per-vehicle workloads, unblocking commercial expansion from 4 to 23 sites and supporting 267% revenue growth ($6M to $22M) over two years.',
-    ],
-    tech: ['System Architecture', 'Fault Isolation', 'AWS', 'Distributed Systems', 'High Availability'],
-  },
-  'impact-serverless': {
-    kicker: 'Executive Pitch & Cloud Redesign',
-    title: '90% Data Query Reduction for 10,000+ Vehicle Scale',
-    subtitle: 'CEO-Approved 1-Year Platform Redesign · SoftBank / BOLDLY',
-    stats: [
-      { val: '-90%', lbl: 'Data Query Volume' },
-      { val: '50 APIs', lbl: 'Rebuilt on Serverless AWS' },
-      { val: '10,000+', lbl: 'Target Vehicle Scale' },
-    ],
-    paragraphs: [
-      'Pitched and won CEO approval for a 1-year platform redesign by reframing database inefficiencies into fixed vs. variable scaling costs.',
-      'Led the multi-quarter program through launch, rebuilding 50 core APIs on a serverless AWS stack (Lambda, AppSync, DynamoDB, API Gateway) and cutting data query volume by 90%.',
-    ],
-    tech: ['AWS Lambda', 'AWS AppSync', 'DynamoDB', 'API Gateway', 'GraphQL', 'Executive Alignment'],
-  },
-  'impact-oem': {
-    kicker: 'Partnerships & Standardization',
-    title: '75% Faster Multi-OEM Vehicle Integration',
-    subtitle: '40+ Vehicle Models · 6 Vendors · 4 Countries',
-    stats: [
-      { val: '2 mo → 2 wk', lbl: 'Integration Lead Time (-75%)' },
-      { val: '40+ Models', lbl: '6 Vendors · 4 Countries' },
-      { val: '100%', lbl: 'Nissan 5-Vehicle Pilot Reliability' },
-    ],
-    paragraphs: [
-      'Analyzed API gaps across autonomous vehicle vendors from Japan, China, Estonia, and France (including Expo 2025 buses) and designed one canonical standard data model to onboard 40+ vehicle models onto a single platform.',
-      'Negotiated shared communication and data standards directly with Nissan’s engineering team, leading a 5-vehicle pilot that achieved 100% data transmission reliability.',
-    ],
-    tech: ['Standard Data Model', 'Protocol Buffers', 'WebSocket', 'Kafka', 'OEM Partnerships'],
-  },
-  'impact-ai': {
-    kicker: 'Applied AI & Field Research (現場 Genba)',
-    title: '$43K Annual Savings per L4 Vehicle & 1,000+ Operators',
-    subtitle: 'User-Centered Product Engineering · SoftBank / BOLDLY',
-    stats: [
-      { val: '$43K / yr', lbl: 'Cost Saved per L4 Vehicle' },
-      { val: '1,000+', lbl: 'Non-Technical Staff Enabled' },
-      { val: 'Top 2%', lbl: 'SoftBank AI Competitions (6x)' },
-    ],
-    paragraphs: [
-      'Conducted on-site field research at Level 4 bus operations to uncover manual bottlenecks, then conceptualized and deployed an AI-powered passenger counting system eliminating $43K/year in operating costs per vehicle.',
-      'Built a real-time routing dashboard allowing 1,000+ non-technical monitoring staff to set vehicle destinations without complex OEM engineering toolkits.',
-    ],
-    tech: ['Applied AI', 'Python', 'Field Research (Genba)', 'Operator UX', 'Product Requirements'],
-  },
-  'impact-mba': {
-    kicker: 'UCLA Anderson Full-Time MBA',
-    title: 'Full-Ride MBA Scholar — Class of 2028',
-    subtitle: 'UCLA Anderson School of Management · Los Angeles, CA',
-    stats: [
-      { val: '5 Awards', lbl: 'Full Tuition + Living Costs' },
-      { val: 'June 2028', lbl: 'Expected Graduation' },
-      { val: 'PM/EPM/TPM', lbl: 'Summer 2027 Target' },
-    ],
-    paragraphs: [
-      'Awarded five competitive scholarships from UCLA Anderson, the Japanese government, and foundations covering full tuition and living costs.',
-      'Serving as Director of Inclusive Excellence for the Korean Business Student Association (KBSA), and active member of AnderTech and the Japanese American Business Association (JABA).',
-    ],
-    tech: ['Product Strategy', 'Program Leadership', 'AnderTech', 'KBSA', 'JABA'],
-  },
-
-  // ---- ORIGIN STORY & 3 OPERATING VERBS ----
-  'story-full': {
-    kicker: 'Origin Story',
-    title: 'Why I Bridge Deep-Tech Architecture and MBA Leadership',
-    subtitle: 'Rural Japan → UTokyo Aerospace → L4 Autonomous Buses → UCLA Anderson',
-    paragraphs: [
-      'Growing up in a rural town in Japan, I watched elderly neighbors leave their homes as local bus service shrank due to driver shortages. That experience stayed with me through aerospace composite research at the University of Tokyo and software engineering at Hitachi, eventually drawing me to SoftBank’s autonomous-mobility startup, BOLDLY.',
-      'Years later, I led the technical implementation that brought bus service back to that same hometown—this time with autonomous buses. Along the way, I learned that shipping frontier technology depends less on code alone than on aligning regulations, hardware partners, operators, and business strategy into one plan a cross-functional team can deliver.',
-      'I came to UCLA Anderson to combine my hands-on distributed-systems architecture depth with strategic product and program leadership—building autonomous mobility, robotics, and AI products that serve people in the real world.',
-    ],
-  },
-  'verb-translate': {
-    kicker: 'Principle 01 // Translate',
-    title: 'Translate Between Engineers, Executives & Users',
-    subtitle: 'Turning complex system constraints into shared clarity',
-    bullets: [
-      '<strong>For Operators:</strong> Built a real-time routing dashboard so 1,000+ non-technical monitoring staff could dispatch vehicles without OEM engineering tools.',
-      '<strong>For Executives:</strong> Reframed backend database bottlenecks into fixed vs. variable scaling costs to secure CEO approval for a 1-year, 10,000+ vehicle platform redesign.',
-      '<strong>For Regulators:</strong> Translated new Level 4 regulatory mandates into concrete vehicle-connection and routing API specifications.',
-    ],
-  },
-  'verb-gosee': {
-    kicker: 'Principle 02 // Go See (現場 Genba)',
-    title: 'Go See Where the Work Actually Happens',
-    subtitle: 'Grounding AI & product bets in field observation',
-    bullets: [
-      '<strong>Field-Driven AI:</strong> Left the office to observe live Level 4 bus operations, uncovering operational friction that led to an AI passenger counting system saving $43K/vehicle/year.',
-      '<strong>Operator Empathy:</strong> Watched monitoring staff struggle with fragmented OEM toolkits on-site before defining requirements for a unified routing UI.',
-    ],
-  },
-  'verb-align': {
-    kicker: 'Principle 03 // Align',
-    title: 'Align Partners Without Formal Authority',
-    subtitle: 'Converging global OEMs & enterprises on one standard',
-    bullets: [
-      '<strong>Multi-OEM Standard:</strong> Unified 40+ vehicle models from 6 vendors across Japan, China, Estonia, and France (incl. Expo 2025 buses), cutting onboarding time by 75% (2 months → 2 weeks).',
-      '<strong>Enterprise Negotiation:</strong> Aligned Nissan’s engineering team on shared telemetry and safety standards, delivering a 5-vehicle pilot with 100% data transmission reliability.',
-    ],
-  },
-
-  // ---- CAREER CHAPTERS ----
   'exp-ucla': {
     kicker: 'Education · Current',
     title: 'UCLA Anderson School of Management',
     subtitle: 'M.B.A., Full-Time Program · Los Angeles, CA · Expected June 2028',
     stats: [
-      { val: '5 Awards', lbl: 'Full Tuition & Living Costs' },
+      { val: '5 Awards', lbl: 'Combined Full Tuition & Living Costs' },
       { val: 'KBSA', lbl: 'Director of Inclusive Excellence' },
     ],
-    bullets: [
-      '<strong>Honors:</strong> 5 scholarships from UCLA Anderson, the Japanese government, and foundations covering full tuition and living costs.',
-      '<strong>Leadership:</strong> Director of Inclusive Excellence, Korean Business Student Association (KBSA).',
-      '<strong>Clubs & Focus:</strong> AnderTech (Technology Business Association), Japanese American Business Association (JABA); focused on Technical PM, EPM, and TPM leadership in autonomous mobility & AI.',
+    groups: [
+      {
+        label: 'Fellowships & Leadership',
+        items: [
+          '<strong>Scholarships:</strong> Combined five merit awards from UCLA Anderson, the Japanese government, and private foundations covering full tuition and living expenses.',
+          '<strong>Leadership:</strong> Director of Inclusive Excellence, Korean Business Student Association (KBSA) — fostering cross-cultural community programming across cohorts.',
+          '<strong>Campus Communities:</strong> Active member of AnderTech (Technology Business Association) and the Japanese American Business Association (JABA).',
+        ],
+      },
     ],
   },
   'exp-boldly': {
@@ -157,26 +35,26 @@ const DETAIL_SHEETS = {
     subtitle: 'Software Architect (Apr 2025 – Jun 2026) · Software Engineer (Apr 2023 – Apr 2025) · Tokyo, Japan',
     groups: [
       {
-        label: 'Program Leadership & Launch',
+        label: 'Remote Monitoring Platform & Launch',
         items: [
-          'Drove the launch of <strong>Japan’s first Level 4 autonomous bus route</strong>, leading a 6-person cross-functional team to translate new regulations into vehicle-connection and routing APIs, validated end-to-end and reused across all four Level 4 sites.',
-          'Pitched and won <strong>CEO approval</strong> for a 1-year platform redesign to scale to <strong>10,000+ vehicles</strong>; led the program through launch, rebuilding 50 core APIs on a serverless AWS architecture and cutting data query volume by 90%.',
-          'Directed a <strong>backend re-architecture</strong> after finding one vehicle’s heavy load could stall all others, isolating each vehicle to unblock growth from 4 to 23 sites and contributing to <strong>267% revenue growth ($6M to $22M)</strong> in 2 years.',
+          'Drove the cloud connectivity & dispatch launch for <strong>Japan’s first Level 4 autonomous bus route</strong>, leading a 6-person cross-functional team translating new regulatory requirements into vehicle-connection and routing APIs reused across all four Level 4 sites.',
+          'Pitched (in fixed vs. variable scaling costs) and won <strong>CEO approval</strong> for a 1-year serverless AWS redesign targeting <strong>10,000+ vehicle capacity</strong>; led delivery of 50 rebuilt core APIs cutting data query volume by 90%.',
+          'Directed a <strong>per-vehicle fault-isolation re-architecture</strong> after finding one high-load vehicle could stall shared fleet ingestion—unblocking deployment scale from 4 to 23 live sites while company revenue grew from $6M to $22M over 2 years.',
         ],
       },
       {
-        label: 'Applied AI & User-Centered Product',
+        label: 'Field Research, Applied AI & Operator Product',
         items: [
-          'Conceptualized and deployed an <strong>AI-powered passenger counting system</strong> after on-site field research revealed operational inefficiencies, eliminating <strong>$43K/vehicle/year</strong> in L4 operating costs.',
-          'Built a <strong>real-time routing dashboard</strong> enabling <strong>1,000+ non-technical monitoring staff</strong> to set vehicle destinations without complex OEM toolkits.',
+          'Conceptualized and deployed an <strong>AI-powered passenger counting system</strong> after on-site Level 4 field observation uncovered manual reporting overhead, eliminating <strong>$43K/vehicle/year</strong> in route operating costs.',
+          'Built a <strong>real-time routing dashboard</strong> enabling <strong>1,000+ non-technical monitoring and municipal operations staff</strong> to set vehicle destinations without vendor-specific engineering toolkits.',
         ],
       },
       {
-        label: 'Partnerships, Integration & Team Growth',
+        label: 'OEM Partnerships & Team Hiring',
         items: [
-          'Integrated <strong>40+ vehicle models from 6 vendors across 4 countries</strong> (incl. Expo 2025 buses) onto one platform via a standard data model, cutting integration time by 75% (2 months to 2 weeks).',
-          'Secured an integration partnership with <strong>Nissan</strong> by negotiating shared communication and data standards; led the 5-vehicle pilot achieving <strong>100% data transmission reliability</strong>.',
-          'Accelerated engineering hiring by securing <strong>2 key backend developers in 3 months</strong> (vs. 1/year baseline) after redesigning technical screening criteria (~30 candidates).',
+          'Unified <strong>40+ vehicle models from 6 vendors across 4 countries</strong> (Japan, China, Estonia, France; incl. Expo 2025 buses) onto one standard data model, cutting new vehicle integration time by 75% (2 months to 2 weeks).',
+          'Aligned <strong>Nissan’s engineering team</strong> on shared telemetry and data standards; led the 5-vehicle pilot achieving <strong>100% data transmission reliability</strong>.',
+          'Accelerated backend hiring by securing <strong>2 key backend engineers in 3 months</strong> (vs. historical 1/year pace) after running a skill-gap analysis and redesigning technical evaluation criteria (~30 candidates screened).',
         ],
       },
     ],
@@ -187,17 +65,17 @@ const DETAIL_SHEETS = {
     title: 'Hitachi, Ltd.',
     subtitle: 'Software Quality Assurance (QA) Engineer · Kanagawa, Japan · Apr 2022 – Feb 2023',
     stats: [
-      { val: '-50%', lbl: 'Manual Testing Workload' },
+      { val: '−50%', lbl: 'Manual Testing Workload' },
       { val: '1st / 30+', lbl: 'Company Business Competition' },
     ],
     bullets: [
-      'Audited legacy departmental workflows and directed a <strong>5-person agile team</strong> to build automated QA toolchains (Python & Java), cutting manual testing workload by <strong>50% (8 hours per engineer monthly)</strong>.',
-      'Won <strong>1st place among 30+ teams</strong> in a company-wide business competition by guiding an 8-member team to quantify economic losses from red-light wait times and build the business case for smart traffic signals.',
+      'Audited legacy departmental workflows and directed a <strong>5-person agile team</strong> to build automated QA toolchains in Python and Java, cutting manual testing workload by <strong>50% (8 hours per engineer monthly)</strong>.',
+      'Won <strong>1st place among 30+ teams</strong> in a company-wide business competition by guiding an 8-member team to quantify economic losses from red-light wait times and pitch a smart traffic-signal business case.',
     ],
-    tech: ['Python', 'Java', 'QA Automation', 'CI/CD', 'Agile Leadership'],
+    tech: ['Python', 'Java', 'QA Automation', 'CI/CD', 'Agile Delivery'],
   },
   'exp-utokyo': {
-    kicker: 'Education · Aerospace R&D',
+    kicker: 'Education · Aerospace Engineering',
     title: 'The University of Tokyo',
     subtitle: 'M.Eng., Aeronautics and Astronautics · Tokyo, Japan · Apr 2020 – Mar 2022',
     stats: [
@@ -205,11 +83,11 @@ const DETAIL_SHEETS = {
       { val: '2 Q1 Papers', lbl: 'First & Corresponding Author' },
     ],
     bullets: [
-      'Led a joint composite-mechanics research project with <strong>Honda R&D</strong> and Nihon University, developing theoretical FEM-based ENF models for CFRP curved beams.',
+      'Led a joint carbon-fiber composite mechanics project with <strong>Honda R&D</strong> and Nihon University, building finite-element (FEM) end-notched flexure (ENF) fracture models for curved aerospace beams.',
       'Published as <strong>first &amp; corresponding author of two Q1 papers</strong> in <em>Composite Structures</em> (Elsevier).',
-      'Awarded <strong>Best Presentation Award</strong> at the 13th Japan Conference on Composite Materials (2022).',
+      'Received the <strong>Best Presentation Award</strong> at the 13th Japan Conference on Composite Materials (2022).',
     ],
-    tech: ['FEM Analysis', 'Composite Mechanics', 'MATLAB', 'Fortran', 'C++'],
+    tech: ['FEM Modeling', 'Composite Mechanics', 'MATLAB', 'Fortran', 'C++'],
   },
   'exp-tuat': {
     kicker: 'Education & Visiting Research',
@@ -221,17 +99,15 @@ const DETAIL_SHEETS = {
       { val: '100+ Members', lbl: 'Scuba Club President' },
     ],
     bullets: [
-      'Graduated in the <strong>top 4%</strong>; received the <strong>Dean’s Award</strong> (ranked 1st of 130 students, 2017) and a fully funded Thailand Study Abroad Program.',
-      'Served as a <strong>Visiting Researcher at JAXA</strong> (Japan Aerospace Exploration Agency) under Dr. Yuichi Ishida, applying Gaussian Mixture Models (GMM) on polarized Raman spectroscopy data for MWCNT composites.',
-      '<strong>President of 100+ member Scuba Diving Club</strong>, managing annual budget, recruitment, safety logistics, and trips.',
+      'Graduated in the <strong>top 4%</strong>; awarded the <strong>Dean’s Award</strong> (ranked 1st of 130 students, 2017) and a fully funded study-abroad program in Thailand.',
+      'Served as a <strong>Visiting Researcher at JAXA</strong> (Japan Aerospace Exploration Agency) under Dr. Yuichi Ishida, applying Gaussian Mixture Models (GMM) to polarized Raman spectroscopy data on carbon-nanotube composites.',
+      'Served as <strong>President of the 100+ member Scuba Diving Club</strong>, managing annual budgets, recruitment, safety logistics, and expeditions.',
     ],
   },
-
-  // ---- DEPTH DRAWER TILES ----
   'depth-research': {
-    kicker: 'Scholarly Record · UTokyo × Honda R&D × JAXA',
-    title: 'Publications, Conferences & US–Japan Workshops',
-    subtitle: '2 Q1 Elsevier Journal Papers · 8 Conference Talks · 2 Global Workshops',
+    kicker: 'Academic Record · UTokyo × Honda R&D × JAXA',
+    title: 'Publications, Conferences & Workshops',
+    subtitle: '2 Q1 Elsevier Journal Papers · 8 Conference Talks · 2 US–Japan Workshops',
     tabbed: {
       papers: {
         label: 'Q1 Papers (2)',
@@ -275,26 +151,26 @@ const DETAIL_SHEETS = {
     },
   },
   'depth-honors': {
-    kicker: 'Recognition & Community',
-    title: 'Honors, Certifications & Leadership',
-    subtitle: 'Full-Ride Fellowships · Top 2% AI · 4 National Certifications · Mentorship',
+    kicker: 'Recognition & Credentials',
+    title: 'Honors, Certifications & Mentorship',
+    subtitle: 'Full-Ride Fellowships · Top 2% AI · 4 National Engineering Certifications',
     groups: [
       {
         label: 'Awards & Fellowships',
         items: [
-          '<strong>5 Full-Funding MBA Scholarships (UCLA Anderson):</strong> Awards from UCLA Anderson, the Japanese government, and foundations covering full tuition and living costs.',
-          '<strong>Top 2% in Six SoftBank Group AI Competitions:</strong> Ranked top 200 out of 10,000+ participants across six group-wide competitions.',
-          '<strong>BOLDLY Award &amp; Highest Performance Rating:</strong> Top rating among ~20 engineers (2023) &amp; SoftBank MVP Award.',
+          '<strong>5 Full-Funding MBA Scholarships:</strong> Combined awards from UCLA Anderson, the Japanese government, and private foundations covering full tuition and living costs.',
+          '<strong>Top 2% in Six SoftBank Group AI Competitions:</strong> Ranked top 200 out of 10,000+ participants across six group-wide AI competitions.',
+          '<strong>BOLDLY Award &amp; Highest Performance Rating:</strong> Top rating among ~20 engineers (2023) and SoftBank MVP Award.',
           '<strong>Academic Honors:</strong> 13th JCCM Best Presentation Award (2022), Dean’s Award (#1 of 130, 2017), and competitive Japanese research &amp; study grants (Nakamura, Iwadare, JASSO, UTokyo).',
         ],
       },
       {
-        label: 'National & Technical Certifications',
+        label: 'National Technical Certifications (Japan)',
         items: [
-          '<strong>Registered Information Security Specialist (IPA)</strong> — Japan’s national top-tier cybersecurity engineering qualification.',
-          '<strong>Applied Information Technology Engineer (IPA)</strong> — Distributed systems, architecture, and software engineering.',
-          '<strong>Japan Statistical Society Certificate Level 2</strong> — Statistical inference &amp; quantitative modeling.',
-          '<strong>JDLA Deep Learning for General (G-Cert)</strong> — Applied ML and AI commercialization fundamentals.',
+          '<strong>Registered Information Security Specialist (IPA)</strong> — National top-tier cybersecurity engineering qualification.',
+          '<strong>Applied Information Technology Engineer (IPA)</strong> — Systems architecture, networking, and software engineering.',
+          '<strong>Japan Statistical Society Certificate Level 2</strong> — Statistical inference and experimental design.',
+          '<strong>JDLA Deep Learning for General (G-Cert)</strong> — Applied machine learning and AI commercialization fundamentals.',
         ],
       },
       {
@@ -306,111 +182,150 @@ const DETAIL_SHEETS = {
       },
     ],
   },
-  'depth-stack': {
-    kicker: 'Engineering Stack & Selected Work',
-    title: 'Technical Stack & Public Projects',
-    subtitle: 'Production Cloud Architecture · Languages · Open-Source & Research',
-    groups: [
-      {
-        label: 'Cloud & Distributed Systems',
-        items: [
-          '<strong>AWS:</strong> AppSync, DynamoDB, Lambda, API Gateway, ECS, EKS, S3 · Docker, Kubernetes, CI/CD, System Architecture.',
-          '<strong>Protocols &amp; Pipelines:</strong> Data Pipelines, GraphQL, REST APIs, MQTT, WebSocket, Kafka, Protocol Buffers.',
-          '<strong>Languages &amp; Modeling:</strong> Golang, Python, Java, C++, MATLAB, Fortran · Applied AI, Gaussian Mixture Models, FEM Analysis, Statistics.',
-        ],
-      },
-    ],
-    links: [
-      {
-        badge: 'Open-Source Web App · GitHub',
-        title: 'Clarity — Privacy-First Client-Side Text Summarizer',
-        meta: 'Zero-backend, single-file tool for fast private document summarization without sending data to third-party servers.',
-        url: 'https://github.com/sakoryota/text-summarizer',
-        linkText: 'GitHub Repo ↗',
-      },
-      {
-        badge: 'Live Demo · GitHub Pages',
-        title: 'Launch Clarity Live App',
-        meta: 'Runs 100% locally in your browser.',
-        url: 'https://sakoryota.github.io/text-summarizer/',
-        linkText: 'Open Demo ↗',
-      },
-      {
-        badge: 'Q1 Research · UTokyo × Honda R&D',
-        title: 'CFRP Curved-Beam Fracture Mechanics (Composite Structures)',
-        meta: 'Theoretical FEM-based ENF models and experimental fracture toughness validation.',
-        url: 'https://doi.org/10.1016/j.compstruct.2022.115692',
-        linkText: 'Elsevier DOI ↗',
-      },
-    ],
-  },
 };
 
-const ARCH_DETAILS = {
-  oem: {
-    title: 'Multi-OEM Fleet (40+ Models · 6 Vendors · 4 Countries)',
-    desc: 'Unified autonomous shuttles and pilot vehicles across Japanese, Chinese, Estonian, and French hardware ecosystems—including Expo 2025 buses and Nissan pilot vehicles.',
-    tech: ['MQTT', 'WebSocket', 'Protocol Buffers', 'Kafka', 'OEM API Analysis'],
-    impact: 'Cut vehicle onboarding time by 75% (2 months → 2 weeks) and achieved 100% data transmission reliability in the 5-vehicle Nissan pilot.',
+/* ==========================================================================
+   PART 2 — ENGINEERING PROOF DATA
+   ========================================================================== */
+
+const SIM_LAYERS = {
+  edge: {
+    title: '1. Multi-OEM Vehicle Edge (40+ Models · 6 Vendors)',
+    text: 'Vehicles operate over variable rural 4G/5G links. Lightweight binary Protobuf over MQTT/WebSocket keeps heartbeats resilient where verbose JSON stalls—supporting store-and-forward recovery and continuous safety-critical telemetry.',
   },
-  standard: {
-    title: 'Standard Data Model & L4 Regulatory Routing APIs',
-    desc: 'Designed one canonical schema translating Japan’s Level 4 autonomous driving regulations into deterministic routing and safety telemetry contracts.',
-    tech: ['Golang', 'Protocol Buffers', 'GraphQL', 'REST APIs', 'L4 Compliance'],
-    impact: 'Powered Japan’s first Level 4 autonomous bus route (6-person cross-functional team) and reused across all four Level 4 sites.',
+  ingest: {
+    title: '2. Per-Vehicle Partition & Isolation Boundary',
+    text: 'In the legacy shared pipeline, one malfunctioning vehicle flooding telemetry could trigger database lock contention and stall queue consumers for every site. Per-vehicle rate limiting, dead-letter queues (DLQ), and vehicle_id partitioning confine blast radius to a single vehicle.',
   },
-  serverless: {
-    title: 'Serverless Redesign & Fault-Isolated Cloud Core',
-    desc: 'Led two foundational cloud initiatives: (1) CEO-approved 1-year redesign rebuilding 50 core APIs on serverless AWS for 10,000+ vehicle scale, and (2) per-vehicle fault isolation so one heavy vehicle cannot stall the fleet.',
-    tech: ['AWS Lambda', 'AppSync', 'DynamoDB', 'API Gateway', 'ECS', 'S3'],
-    impact: 'Cut data query volume by 90%, unblocked scale from 4 to 23 sites, and supported 267% revenue growth ($6M → $22M) in 2 years.',
+  aws: {
+    title: '3. Serverless AWS Core (50 Rebuilt APIs · −90% Queries)',
+    text: 'Rebuilt 50 core APIs across API Gateway, AWS AppSync, Lambda, DynamoDB, and ECS/Kafka. Access-pattern-driven DynamoDB key design cut query volume by 90%, serving 23 live deployment sites while designed for 10,000+ target vehicle capacity.',
   },
   operator: {
-    title: 'Operator Control Dashboard & Applied AI',
-    desc: 'Combined on-site field research ("Genba") with user-centered product engineering to serve non-technical monitoring staff and automate L4 operations.',
-    tech: ['Applied AI', 'Python', 'Real-Time Dashboard', 'Field Research'],
-    impact: 'Enabled 1,000+ non-technical monitoring staff without OEM toolkits and eliminated $43K/vehicle/year in L4 operating costs.',
+    title: '4. Non-Technical Operator UI & Applied AI (1,000+ Staff)',
+    text: 'Abstracted OEM-specific toolkits behind a unified real-time routing dashboard used by 1,000+ monitoring and municipal operations staff, paired with field-driven AI passenger counting ($43K/vehicle/yr saved on a Level 4 route).',
   },
 };
 
-const COMMANDS = [
-  { label: 'Go to Top & 3D Hero', hint: '#top', action: () => scrollToSection('#top') },
-  { label: 'Go to Impact Highlights', hint: '#impact', action: () => scrollToSection('#impact') },
-  { label: 'Go to Mission & Operating Principles', hint: '#story', action: () => scrollToSection('#story') },
-  { label: 'Go to Career & Education', hint: '#experience', action: () => scrollToSection('#experience') },
-  { label: 'Go to System Architecture', hint: '#architecture', action: () => scrollToSection('#architecture') },
-  { label: 'Go to Research, Honors & Tech', hint: '#depth', action: () => scrollToSection('#depth') },
-  { label: 'Open SoftBank / BOLDLY Full Track Record', hint: 'Detail', action: () => openDetailSheet('exp-boldly') },
-  { label: 'Open Publications & Conferences (2 Q1 + 8 Talks)', hint: 'Detail', action: () => openDetailSheet('depth-research') },
-  { label: 'Open Honors & Certifications', hint: 'Detail', action: () => openDetailSheet('depth-honors') },
-  { label: 'Open Technical Stack & Projects', hint: 'Detail', action: () => openDetailSheet('depth-stack') },
-  { label: '3D Mode: L4 LiDAR Fleet', hint: '3D', action: () => switchSceneMode('lidar') },
-  { label: '3D Mode: Tokyo → Los Angeles Globe', hint: '3D', action: () => switchSceneMode('globe') },
-  { label: '3D Mode: 10k-Scale Architecture', hint: '3D', action: () => switchSceneMode('architecture') },
-  { label: 'Toggle Dark / Light Theme', hint: 'Theme', action: () => toggleTheme() },
-  { label: 'Open LinkedIn Profile', hint: 'External', action: () => window.open('https://www.linkedin.com/in/ryota-sako', '_blank', 'noopener,noreferrer') },
-  { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/sakoryota', '_blank', 'noopener,noreferrer') },
-];
+const OEM_PAYLOADS = {
+  france: {
+    sourceLabel: 'Vendor A · France (REST / Nested JSON)',
+    raw: `{
+  "shuttle_uid": "FR-NV-014",
+  "ts_epoch_ms": 1734710400120,
+  "nav": { "lat": 35.6762, "lng": 139.6503 },
+  "speed_mps": 4.8,
+  "doors": { "front_left": "CLOSED", "ramp": 0 },
+  "soc_percent": 78,
+  "mode_flag": "AUTO_L4_NOMINAL"
+}`,
+    canonical: `// Decoded ProtoJSON (VehicleTelemetry v3)
+{
+  "vehicle_id": "jp-site04-bus14",
+  "timestamp_ms": 1734710400120,
+  "position": { "lat": 35.6762, "lon": 139.6503 },
+  "speed_mps": 4.8,
+  "door_state": "DOOR_CLOSED",
+  "ramp_deployed": false,
+  "battery_pct": 78,
+  "fault_code": "OK",
+  "op_state": "AUTONOMOUS_ACTIVE"
+}`,
+    note: '<strong>Adapter win:</strong> Nested door &amp; ramp states, status strings, and timestamps normalize at the edge adapter—zero operator UI changes needed.',
+  },
+  estonia: {
+    sourceLabel: 'Vendor B · Estonia (MQTT Telemetry)',
+    raw: `topic: fleet/jp/yahiko-mica07/state
+payload: {
+  "id": "mica-07",
+  "ts_ms": 1734710400450,
+  "gps": [37.7051, 138.8264],
+  "kph": 15.0,
+  "door_open": false,
+  "ramp_out": false,
+  "batt_mv": 48200,
+  "fault": 0,
+  "autonomy": 1
+}`,
+    canonical: `// Decoded ProtoJSON (VehicleTelemetry v3)
+{
+  "vehicle_id": "jp-yahiko-mica07",
+  "timestamp_ms": 1734710400450,
+  "position": { "lat": 37.7051, "lon": 138.8264 },
+  "speed_mps": 4.17,
+  "door_state": "DOOR_CLOSED",
+  "ramp_deployed": false,
+  "battery_pct": 84,
+  "fault_code": "OK",
+  "op_state": "AUTONOMOUS_ACTIVE"
+}`,
+    note: '<strong>Adapter win:</strong> Voltage curves (mV → %), kph → m/s, array GPS, and MQTT topics map cleanly into the same downstream AppSync stream.',
+  },
+  japan: {
+    sourceLabel: 'Vendor C · Japan (Decoded Multi-Frame CAN Gateway)',
+    raw: `gateway_frame: 0x4A2..0x4A4 (CAN-FD decoded)
+  veh_code  : 0x091A
+  ts_ms     : 1734710400890
+  pos_e7    : [354437000, 1396380000]
+  vel_cm_s  : 520
+  door_ramp : 0x00 (closed, stowed)
+  soc_pct   : 91
+  fault_bm  : 0x0000 (OK)`,
+    canonical: `// Decoded ProtoJSON (VehicleTelemetry v3)
+{
+  "vehicle_id": "jp-yokohama-pilot03",
+  "timestamp_ms": 1734710400890,
+  "position": { "lat": 35.4437, "lon": 139.6380 },
+  "speed_mps": 5.2,
+  "door_state": "DOOR_CLOSED",
+  "ramp_deployed": false,
+  "battery_pct": 91,
+  "fault_code": "OK",
+  "op_state": "AUTONOMOUS_ACTIVE"
+}`,
+    note: '<strong>Adapter win:</strong> Multi-frame CAN-FD structs normalize into identical Protobuf contracts—negotiated directly with Japanese OEM engineering teams.',
+  },
+};
+
+const DECISION_MEMOS = {
+  ceo: {
+    problem: 'As fleet deployments grew, provisioned database and server costs climbed steeply with each added site—and leadership initially treated it as an unavoidable cost of scaling.',
+    decision: 'Reframed query inefficiency in executive unit-economics terms—separating <strong>idle baseline overhead from per-vehicle scaling cost</strong> and proposing a 1-year serverless AWS redesign rebuilding 50 core APIs for 10,000+ target capacity.',
+    outcome: 'Won <strong>CEO approval</strong> and delivered the redesign on schedule, cutting data query volume by <strong>90%</strong> and removing cloud overhead as a blocker to multi-site expansion.',
+  },
+  field: {
+    problem: 'Remote Level 4 bus routes carried recurring operational labor that never surfaced in cloud latency dashboards—manual passenger counting and complex OEM operator consoles.',
+    decision: 'Went to the field (<em>Genba</em>) to observe monitoring staff and riders directly. Turned those bottlenecks into two product initiatives: an <strong>AI passenger counting system</strong> and a unified real-time routing UI.',
+    outcome: 'Eliminated <strong>$43K/vehicle/yr</strong> in L4 operating costs and enabled <strong>1,000+ non-technical staff</strong> to dispatch autonomous shuttles without vendor-specific toolkits.',
+  },
+  nissan: {
+    problem: 'Connecting Nissan’s autonomous pilot fleet to our 60-person startup’s platform risked telemetry drops in dense urban Yokohama under their existing heavy integration protocol.',
+    decision: 'Joined weekly CTO-level engineering reviews without formal authority. Replaced protocol debates with <strong>empirical packet-drop benchmarks</strong> framed around Nissan’s #1 priority: safety.',
+    outcome: 'Aligned Nissan’s veteran engineering team on lightweight shared telemetry with store-and-forward recovery—delivering a <strong>5-vehicle pilot with 100% data transmission reliability</strong>.',
+  },
+};
 
 let sceneController = null;
-let selectedCmdIndex = 0;
-let filteredCommands = [...COMMANDS];
-
-function scrollToSection(selector) {
-  const el = document.querySelector(selector);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
+let lastFocusedBeforeModal = null;
+let simArchMode = 'isolated'; // 'legacy' | 'isolated'
+let simSpikeActive = false;
+let simSelectedLayer = 'ingest';
 
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try {
-    localStorage.setItem('ryota_portfolio_theme_v6', theme);
+    localStorage.setItem('ryota_portfolio_theme_v10', theme);
   } catch {}
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#FAF8F5' : '#111110');
+
   const btn = document.getElementById('theme-toggle');
   if (btn) {
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    const isLight = theme === 'light';
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.setAttribute('aria-label', isLight ? 'Switch to Obsidian dark mode' : 'Switch to Paper light mode');
     const label = btn.querySelector('.theme-label');
-    if (label) label.textContent = theme === 'dark' ? 'Paper' : 'Obsidian';
+    if (label) label.textContent = isLight ? 'Obsidian' : 'Paper';
   }
   if (sceneController) sceneController.setTheme(theme);
 }
@@ -429,6 +344,9 @@ function switchSceneMode(mode) {
   if (sceneController) sceneController.setMode(mode);
 }
 
+/* ==========================================================================
+   Accessible Detail Sheet Modal (Smooth Exit + Focus Trap + Focus Restore)
+   ========================================================================== */
 function renderLinkCards(links) {
   return links
     .map(
@@ -449,6 +367,12 @@ function renderLinkCards(links) {
     .join('');
 }
 
+function getFocusable(container) {
+  return Array.from(
+    container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  );
+}
+
 function openDetailSheet(key) {
   const data = DETAIL_SHEETS[key];
   const modal = document.getElementById('detail-modal');
@@ -458,12 +382,13 @@ function openDetailSheet(key) {
   const bodyEl = document.getElementById('sheet-body');
   if (!data || !modal || !bodyEl) return;
 
+  lastFocusedBeforeModal = document.activeElement;
+
   if (kickerEl) kickerEl.textContent = data.kicker || '';
   if (titleEl) titleEl.textContent = data.title || '';
   if (subEl) subEl.textContent = data.subtitle || '';
 
   let html = '';
-
   if (data.stats?.length) {
     html += `<div class="sheet-stat-row">${data.stats
       .map(
@@ -472,15 +397,9 @@ function openDetailSheet(key) {
       )
       .join('')}</div>`;
   }
-
-  if (data.paragraphs?.length) {
-    html += data.paragraphs.map((p) => `<p class="sheet-p">${p}</p>`).join('');
-  }
-
   if (data.bullets?.length) {
     html += `<ul class="sheet-list">${data.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`;
   }
-
   if (data.groups?.length) {
     html += data.groups
       .map(
@@ -491,30 +410,24 @@ function openDetailSheet(key) {
       )
       .join('');
   }
-
-  if (data.links?.length) {
-    html += `<div style="display:flex;flex-direction:column;gap:10px;">${renderLinkCards(data.links)}</div>`;
-  }
-
   if (data.tabbed) {
     const tabKeys = Object.keys(data.tabbed);
     html += `
-      <div class="sheet-tabs" role="tablist">
+      <div class="sheet-tabs" role="tablist" aria-label="Publication categories">
         ${tabKeys
           .map(
             (tk, i) =>
-              `<button class="sheet-tab-btn${i === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-sheet-tab="${tk}">${data.tabbed[tk].label}</button>`
+              `<button id="stab-${tk}" class="sheet-tab-btn${i === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${i === 0}" aria-controls="sheet-tab-panel" data-sheet-tab="${tk}">${data.tabbed[tk].label}</button>`
           )
           .join('')}
       </div>
-      <div id="sheet-tab-content" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="sheet-tab-panel" role="tabpanel" aria-labelledby="stab-${tabKeys[0]}" style="display:flex;flex-direction:column;gap:10px;">
         ${renderLinkCards(data.tabbed[tabKeys[0]].links)}
       </div>
     `;
   }
-
   if (data.tech?.length) {
-    html += `<div><div class="sheet-group-label">Technologies &amp; Capabilities</div><div class="pill-strip">${data.tech
+    html += `<div><div class="sheet-group-label">Technical Stack</div><div class="pill-strip">${data.tech
       .map((t) => `<span class="tech-pill">${t}</span>`)
       .join('')}</div></div>`;
   }
@@ -522,18 +435,28 @@ function openDetailSheet(key) {
   bodyEl.innerHTML = html;
 
   if (data.tabbed) {
-    const tabBtns = bodyEl.querySelectorAll('[data-sheet-tab]');
-    const tabContent = bodyEl.querySelector('#sheet-tab-content');
-    tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tk = btn.dataset.sheetTab;
-        tabBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        if (tabContent && data.tabbed[tk]) {
-          tabContent.innerHTML = renderLinkCards(data.tabbed[tk].links);
+    const tabBtns = Array.from(bodyEl.querySelectorAll('[data-sheet-tab]'));
+    const tabPanel = bodyEl.querySelector('#sheet-tab-panel');
+    const activateTab = (btn) => {
+      const tk = btn.dataset.sheetTab;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (tabPanel && data.tabbed[tk]) {
+        tabPanel.setAttribute('aria-labelledby', btn.id);
+        tabPanel.innerHTML = renderLinkCards(data.tabbed[tk].links);
+      }
+    };
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabBtns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length];
+          next.focus();
+          activateTab(next);
         }
       });
     });
@@ -543,109 +466,286 @@ function openDetailSheet(key) {
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   bodyEl.scrollTop = 0;
+
+  requestAnimationFrame(() => {
+    document.getElementById('sheet-close-btn')?.focus();
+  });
 }
 
 function closeDetailSheet() {
   const modal = document.getElementById('detail-modal');
-  if (!modal) return;
+  if (!modal || !modal.classList.contains('open')) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-}
-
-function openCmdPalette() {
-  const modal = document.getElementById('cmd-modal');
-  const input = document.getElementById('cmd-input');
-  if (!modal || !input) return;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  input.value = '';
-  filteredCommands = [...COMMANDS];
-  selectedCmdIndex = 0;
-  renderCmdList();
-  requestAnimationFrame(() => input.focus());
-}
-
-function closeCmdPalette() {
-  const modal = document.getElementById('cmd-modal');
-  if (!modal) return;
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-}
-
-function renderCmdList() {
-  const list = document.getElementById('cmd-list');
-  if (!list) return;
-  list.innerHTML = '';
-  if (filteredCommands.length === 0) {
-    const empty = document.createElement('div');
-    empty.style.padding = '16px';
-    empty.style.color = 'var(--ink-muted)';
-    empty.style.fontSize = '0.86rem';
-    empty.textContent = 'No matching commands.';
-    list.appendChild(empty);
-    return;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+    lastFocusedBeforeModal.focus();
   }
-  filteredCommands.forEach((cmd, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `cmd-item${idx === selectedCmdIndex ? ' selected' : ''}`;
-    btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-item-hint">${cmd.hint}</span>`;
-    btn.addEventListener('click', () => {
-      closeCmdPalette();
-      cmd.action();
-    });
-    list.appendChild(btn);
-  });
 }
 
-function initChapterFilter() {
-  const pills = document.querySelectorAll('.filter-pill');
-  const cards = document.querySelectorAll('.chapter-row');
+/* ==========================================================================
+   WOW MODULE 1: Live Fault-Isolation & Scale Simulator
+   ========================================================================== */
+function updateSimulatorUI() {
+  const isLegacy = simArchMode === 'legacy';
+  const spike = simSpikeActive;
 
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const filter = pill.dataset.filter;
-      pills.forEach((p) => {
-        const active = p === pill;
-        p.classList.toggle('active', active);
-        p.setAttribute('aria-pressed', String(active));
-      });
-      cards.forEach((card) => {
-        const tags = (card.dataset.tags || '').split(',').map((t) => t.trim());
-        card.classList.toggle('is-dimmed', filter !== 'all' && !tags.includes(filter));
-      });
-    });
+  // Toggle buttons
+  document.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+    const active = btn.dataset.simMode === simArchMode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
-}
 
-function initArchitectureExplorer() {
-  const nodes = document.querySelectorAll('.arch-node');
-  const titleEl = document.getElementById('arch-detail-title');
-  const descEl = document.getElementById('arch-detail-desc');
-  const techEl = document.getElementById('arch-detail-tech');
-  const impactEl = document.getElementById('arch-detail-impact');
+  const spikeBtn = document.getElementById('sim-spike-btn');
+  if (spikeBtn) {
+    spikeBtn.classList.toggle('is-spiking', spike);
+    spikeBtn.setAttribute('aria-pressed', String(spike));
+    spikeBtn.textContent = spike ? 'Reset Vehicle Spike' : 'Simulate 1 Noisy Vehicle Spike';
+  }
 
-  function selectNode(key) {
-    const data = ARCH_DETAILS[key];
-    if (!data) return;
-    nodes.forEach((n) => {
-      const active = n.dataset.arch === key;
-      n.classList.toggle('active', active);
-      n.setAttribute('aria-pressed', String(active));
-    });
-    if (titleEl) titleEl.textContent = data.title;
-    if (descEl) descEl.textContent = data.desc;
-    if (impactEl) impactEl.textContent = data.impact;
-    if (techEl) {
-      techEl.innerHTML = data.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('');
+  // SVG node & wire states
+  const setClass = (id, stateClass) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-healthy', 'is-degraded', 'is-isolated');
+    if (stateClass) el.classList.add(stateClass);
+  };
+
+  const healthyState = isLegacy && spike ? 'is-degraded' : 'is-healthy';
+  const noisyState = spike ? (isLegacy ? 'is-degraded' : 'is-isolated') : 'is-healthy';
+
+  setClass('sim-bus-1', noisyState);
+  setClass('sim-bus-2', healthyState);
+  setClass('sim-bus-3', healthyState);
+  setClass('sim-wire-1', noisyState);
+  setClass('sim-wire-2', healthyState);
+  setClass('sim-wire-3', healthyState);
+  setClass('sim-core-box', isLegacy && spike ? 'is-degraded' : 'is-healthy');
+  setClass('sim-wire-out', isLegacy && spike ? 'is-degraded' : 'is-healthy');
+  setClass('sim-ops-box', isLegacy && spike ? 'is-degraded' : 'is-healthy');
+
+  // Dynamic SVG labels that accurately reflect Legacy vs Isolated architecture (zero stale labels!)
+  const bus1Label = document.getElementById('sim-bus-1-label');
+  const bus3Label = document.getElementById('sim-bus-3-label');
+  const bus3Sub = document.getElementById('sim-bus-3-sub');
+  const coreTitle = document.getElementById('sim-core-title');
+  const coreSub = document.getElementById('sim-core-sub');
+  const coreLine1 = document.getElementById('sim-core-line1');
+  const coreLine2 = document.getElementById('sim-core-line2');
+  const coreLine3 = document.getElementById('sim-core-line3');
+  const opsLine1 = document.getElementById('sim-ops-line1');
+  const opsLine2 = document.getElementById('sim-ops-line2');
+  const opsLine3 = document.getElementById('sim-ops-line3');
+
+  if (bus1Label) bus1Label.textContent = spike ? 'L4 Bus #01 (Spiking)' : 'L4 Bus #01 (Site A)';
+  if (bus3Label) bus3Label.textContent = isLegacy ? 'Bus #03 (Site C)' : 'Multi-OEM Fleet';
+  if (bus3Sub) bus3Sub.textContent = isLegacy ? 'Legacy Adapter' : '40+ Vehicle Models';
+  if (coreTitle) coreTitle.textContent = isLegacy ? 'Legacy Shared Backend' : 'AWS Serverless Cloud Core';
+  if (coreSub) {
+    coreSub.textContent = isLegacy
+      ? spike
+        ? 'SHARED QUEUE BLOCKED · LOCKS'
+        : 'Shared DB & Queue (4 Sites)'
+      : spike
+        ? 'BUS #01 ISOLATED · SHARDS OK'
+        : 'Per-Vehicle Shards · 50 APIs';
+  }
+  if (coreLine1) coreLine1.textContent = isLegacy ? 'Single Shared Ingestion Queue' : 'Ingest: API GW · MQTT · DLQ';
+  if (coreLine2) coreLine2.textContent = isLegacy ? 'Monolithic Relational Tables' : 'Compute: Lambda · Kafka · ECS';
+  if (coreLine3) coreLine3.textContent = isLegacy ? 'No Per-Vehicle Isolation' : 'Data: DynamoDB (vehicle_id) · AppSync';
+  if (opsLine1) opsLine1.textContent = isLegacy ? '4 Pilot Sites' : '1,000+ Staff';
+  if (opsLine2) opsLine2.textContent = isLegacy ? 'OEM-Specific' : 'Unified Routing &';
+  if (opsLine3) opsLine3.textContent = isLegacy ? 'Toolkits' : 'AI ($43K/veh/yr)';
+
+  // Highlight selected SVG node matching active layer chip
+  const layerToBox = { edge: 'sim-bus-3', ingest: 'sim-bus-1', aws: 'sim-core-box', operator: 'sim-ops-box' };
+  ['sim-bus-1', 'sim-bus-2', 'sim-bus-3', 'sim-core-box', 'sim-ops-box'].forEach((id) => {
+    document.getElementById(id)?.classList.toggle('is-selected', layerToBox[simSelectedLayer] === id);
+  });
+
+  // Live metrics
+  const p99El = document.getElementById('sim-metric-p99');
+  const sitesEl = document.getElementById('sim-metric-sites');
+  const queryEl = document.getElementById('sim-metric-query');
+  const pillEl = document.getElementById('sim-status-pill');
+
+  if (p99El) {
+    const val = isLegacy ? (spike ? '2,840 ms' : '310 ms') : spike ? '52 ms' : '48 ms';
+    p99El.textContent = val;
+    p99El.classList.toggle('is-warn', isLegacy && spike);
+  }
+  if (sitesEl) {
+    sitesEl.textContent = isLegacy ? (spike ? 'Stalled (4 sites)' : '4 Live Sites') : '23 Live Sites';
+    sitesEl.classList.toggle('is-warn', isLegacy && spike);
+  }
+  if (queryEl) {
+    queryEl.textContent = isLegacy ? '100% Baseline' : '−90% Queries';
+    queryEl.classList.toggle('is-warn', isLegacy && spike);
+  }
+  if (pillEl) {
+    pillEl.classList.toggle('is-warn', isLegacy && spike);
+    if (isLegacy && spike) {
+      pillEl.textContent = 'CASCADING STALL · 1 VEHICLE BLOCKED FLEET';
+    } else if (!isLegacy && spike) {
+      pillEl.textContent = 'FAULT ISOLATED · 22 OTHER SITES UNAFFECTED';
+    } else if (isLegacy) {
+      pillEl.textContent = 'LEGACY SHARED PIPELINE · CLICK SPIKE TO TEST';
+    } else {
+      pillEl.textContent = 'ISOLATED SERVERLESS · NOMINAL';
     }
   }
 
-  nodes.forEach((node) => node.addEventListener('click', () => selectNode(node.dataset.arch)));
-  selectNode('serverless');
+  // Layer detail copy
+  const layer = SIM_LAYERS[simSelectedLayer];
+  const titleEl = document.getElementById('sim-inspector-title');
+  const textEl = document.getElementById('sim-inspector-text');
+  if (layer && titleEl && textEl) {
+    titleEl.textContent = layer.title;
+    textEl.textContent = layer.text;
+  }
+  document.querySelectorAll('[data-sim-layer]').forEach((btn) => {
+    const active = btn.dataset.simLayer === simSelectedLayer;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 }
 
+function initSimulator() {
+  document.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      simArchMode = btn.dataset.simMode;
+      updateSimulatorUI();
+    });
+  });
+  document.getElementById('sim-spike-btn')?.addEventListener('click', () => {
+    simSpikeActive = !simSpikeActive;
+    updateSimulatorUI();
+  });
+  document.querySelectorAll('[data-sim-layer]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      simSelectedLayer = btn.dataset.simLayer;
+      updateSimulatorUI();
+    });
+  });
+  // Click directly on SVG boxes to inspect layers
+  const boxLayerMap = {
+    'sim-bus-1': 'ingest',
+    'sim-bus-2': 'edge',
+    'sim-bus-3': 'edge',
+    'sim-core-box': 'aws',
+    'sim-ops-box': 'operator',
+  };
+  Object.entries(boxLayerMap).forEach(([boxId, layerKey]) => {
+    document.getElementById(boxId)?.addEventListener('click', () => {
+      simSelectedLayer = layerKey;
+      updateSimulatorUI();
+    });
+  });
+  updateSimulatorUI();
+}
+
+function swapFade(el, updateFn) {
+  if (!el) {
+    updateFn();
+    return;
+  }
+  el.classList.add('is-swapping');
+  setTimeout(() => {
+    updateFn();
+    el.classList.remove('is-swapping');
+  }, 90);
+}
+
+/* ==========================================================================
+   WOW MODULE 2: Multi-OEM Protocol Normalizer (with Arrow Keys + Smooth Fade)
+   ========================================================================== */
+function initOemNormalizer() {
+  const tabs = Array.from(document.querySelectorAll('[data-oem]'));
+  const panel = document.getElementById('oem-panel');
+  const srcLabel = document.getElementById('oem-source-label');
+  const rawEl = document.getElementById('oem-raw-code');
+  const canonEl = document.getElementById('oem-canonical-code');
+  const noteEl = document.getElementById('oem-outcome-note');
+
+  function selectOem(key, immediate = false) {
+    const data = OEM_PAYLOADS[key];
+    if (!data) return;
+    tabs.forEach((t) => {
+      const active = t.dataset.oem === key;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    const apply = () => {
+      if (srcLabel) srcLabel.textContent = data.sourceLabel;
+      if (rawEl) rawEl.textContent = data.raw;
+      if (canonEl) canonEl.textContent = data.canonical;
+      if (noteEl) noteEl.innerHTML = data.note;
+    };
+    if (immediate) apply();
+    else swapFade(panel, apply);
+  }
+
+  tabs.forEach((t, idx) => {
+    t.addEventListener('click', () => selectOem(t.dataset.oem));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectOem(next.dataset.oem);
+      }
+    });
+  });
+  selectOem('france', true);
+}
+
+/* ==========================================================================
+   WOW MODULE 3: Architect x PM Decision Memos (with Arrow Keys + Smooth Fade)
+   ========================================================================== */
+function initDecisionMemos() {
+  const tabs = Array.from(document.querySelectorAll('[data-memo]'));
+  const panel = document.getElementById('memo-panel');
+  const probEl = document.getElementById('memo-problem');
+  const decEl = document.getElementById('memo-decision');
+  const outEl = document.getElementById('memo-outcome');
+
+  function selectMemo(key, immediate = false) {
+    const data = DECISION_MEMOS[key];
+    if (!data) return;
+    tabs.forEach((t) => {
+      const active = t.dataset.memo === key;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    const apply = () => {
+      if (probEl) probEl.innerHTML = data.problem;
+      if (decEl) decEl.innerHTML = data.decision;
+      if (outEl) outEl.innerHTML = data.outcome;
+    };
+    if (immediate) apply();
+    else swapFade(panel, apply);
+  }
+
+  tabs.forEach((t, idx) => {
+    t.addEventListener('click', () => selectMemo(t.dataset.memo));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectMemo(next.dataset.memo);
+      }
+    });
+  });
+  selectMemo('ceo', true);
+}
+
+/* ==========================================================================
+   Reveal, Scroll Spy & Mobile Drawer (with Backdrop + Escape Close)
+   ========================================================================== */
 function initReveal() {
   const reveals = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {
@@ -671,61 +771,71 @@ function initScrollSpy() {
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   if (!sections.length || !navLinks.length) return;
 
+  const setActive = (id) => {
+    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+  };
+
   const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
-        }
+        if (entry.isIntersecting) setActive(entry.target.getAttribute('id'));
       });
     },
-    { rootMargin: '-32% 0px -56% 0px' }
+    { rootMargin: '-28% 0px -52% 0px' }
   );
   sections.forEach((sec) => obs.observe(sec));
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActive('contact');
+      }
+    },
+    { passive: true }
+  );
 }
 
 function initMobileDrawer() {
   const btn = document.getElementById('mobile-menu-btn');
   const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
   if (!btn || !drawer) return;
 
-  btn.addEventListener('click', () => {
-    const isOpen = drawer.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(isOpen));
-  });
+  const setOpen = (open) => {
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    backdrop?.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (!open) btn.focus();
+  };
 
-  drawer.querySelectorAll('a').forEach((item) => {
-    item.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
+  drawer.setAttribute('aria-hidden', 'true');
+  btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+  backdrop?.addEventListener('click', () => setOpen(false));
+  drawer.querySelectorAll('a').forEach((item) => item.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   let savedTheme = 'dark';
   try {
-    const stored = localStorage.getItem('ryota_portfolio_theme_v6');
+    const stored = localStorage.getItem('ryota_portfolio_theme_v10');
     if (stored === 'light' || stored === 'dark') savedTheme = stored;
   } catch {}
   setTheme(savedTheme);
 
-  // Graceful portrait image handler: shows editorial placeholder until assets/img/portrait.jpg is added
-  const portraitImg = document.getElementById('portrait-img');
-  const portraitFrame = document.getElementById('portrait-frame');
-  if (portraitImg && portraitFrame) {
-    const markMissing = () => portraitFrame.classList.add('is-placeholder');
-    const markLoaded = () => portraitFrame.classList.remove('is-placeholder');
-    portraitImg.addEventListener('error', markMissing);
-    portraitImg.addEventListener('load', markLoaded);
-    if (portraitImg.complete && portraitImg.naturalWidth === 0) {
-      markMissing();
-    }
-  }
-
   const canvas = document.getElementById('scene3d-canvas');
-  sceneController = initScene3D(canvas);
+  const captionEl = document.getElementById('scene-caption');
+  sceneController = initScene3D(canvas, {
+    onModeChange: (_mode, meta) => {
+      if (captionEl && meta) {
+        captionEl.textContent = meta.caption;
+      }
+    },
+  });
 
   document.querySelectorAll('.scene-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchSceneMode(btn.dataset.scene));
@@ -738,62 +848,36 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('sheet-close-btn')?.addEventListener('click', closeDetailSheet);
-  document.getElementById('detail-modal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'detail-modal') closeDetailSheet();
+  const detailModal = document.getElementById('detail-modal');
+  detailModal?.addEventListener('click', (e) => {
+    if (e.target === detailModal) closeDetailSheet();
   });
 
-  document.getElementById('cmd-open-btn')?.addEventListener('click', openCmdPalette);
-  document.getElementById('cmd-modal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'cmd-modal') closeCmdPalette();
-  });
-
-  const cmdInput = document.getElementById('cmd-input');
-  cmdInput?.addEventListener('input', () => {
-    const q = cmdInput.value.trim().toLowerCase();
-    filteredCommands = COMMANDS.filter(
-      (c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
-    );
-    selectedCmdIndex = 0;
-    renderCmdList();
-  });
-
+  // Keyboard trap inside Detail Modal + Escape close
   window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      const modal = document.getElementById('cmd-modal');
-      if (modal?.classList.contains('open')) closeCmdPalette();
-      else openCmdPalette();
-      return;
-    }
-
-    const cmdOpen = document.getElementById('cmd-modal')?.classList.contains('open');
-    if (cmdOpen) {
-      if (e.key === 'Escape') {
-        closeCmdPalette();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        selectedCmdIndex = (selectedCmdIndex + 1) % Math.max(filteredCommands.length, 1);
-        renderCmdList();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        selectedCmdIndex = (selectedCmdIndex - 1 + Math.max(filteredCommands.length, 1)) % Math.max(filteredCommands.length, 1);
-        renderCmdList();
-      } else if (e.key === 'Enter' && filteredCommands[selectedCmdIndex]) {
-        e.preventDefault();
-        const cmd = filteredCommands[selectedCmdIndex];
-        closeCmdPalette();
-        cmd.action();
-      }
-      return;
-    }
-
+    if (!detailModal?.classList.contains('open')) return;
     if (e.key === 'Escape') {
       closeDetailSheet();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = getFocusable(detailModal);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
-  initChapterFilter();
-  initArchitectureExplorer();
+  initSimulator();
+  initOemNormalizer();
+  initDecisionMemos();
   initReveal();
   initScrollSpy();
   initMobileDrawer();
