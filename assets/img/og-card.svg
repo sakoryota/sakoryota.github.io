@@ -52,9 +52,9 @@
   <text x="76" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="86" font-weight="700" letter-spacing="-2">Ryota </text>
   <text x="342" y="236" fill="url(#titleGrad)" font-family="system-ui, -apple-system, sans-serif" font-size="86" font-weight="700" letter-spacing="-2">Sako</text>
   <!-- Subtitle -->
-  <text x="76" y="302" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Using deep tech to change how people move.</text>
+  <text x="76" y="302" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Systems bridging hardware, cloud, and AI.</text>
   <text x="76" y="344" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">Ex-Software Architect (SoftBank / BOLDLY) · M.Eng. Aerospace (UTokyo)</text>
-  <text x="76" y="378" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">Full-Ride MBA Scholar · Seeking Summer 2027 PM / EPM / TPM</text>
+  <text x="76" y="378" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">UCLA Anderson MBA ’28 · Deep Tech, AI, Cloud &amp; Hardware–Software PM / EPM</text>
   <!-- Metric Pills -->
   <g transform="translate(76, 446)">
     <rect width="195" height="84" rx="12" fill="#0C1324" stroke="#1E293B"/>
